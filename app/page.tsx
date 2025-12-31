@@ -3,6 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
+import { ArrowUpRight, ChevronRight, ChevronLeft } from "lucide-react";
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -102,6 +103,25 @@ export default function Home() {
       });
     }
   };
+
+  const categories = [
+    "Landing Page",
+    "Product Design",
+    "Animation",
+    "Glassmorphism",
+    "Cards",
+  ];
+
+  const projects = [
+    {
+      id: 1,
+      title: "Lirante - Food Delivery Solution",
+      image: "/home/ui-ux-preview.png",
+      description:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed congue interdum ligula a dignissim. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    },
+    // Añade más proyectos aquí para el carrusel
+  ];
 
   return (
     <main className='w-full '>
@@ -475,6 +495,137 @@ export default function Home() {
             </div>
           </div>
         </section>
+      </section>
+      {/* --- Sobre mi sección --- */}
+
+      <section className=' py-20 px-6 md:px-12'>
+        <div className='max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12'>
+          <div className='w-full md:w-1/2 flex justify-center'>
+            <div className='relative w-full aspect-square max-w-[450px] overflow-hidden rounded-[80px]'>
+              <Image
+                src='/home/background-about-me.jpeg'
+                alt='Profile'
+                layout='fill'
+                objectFit='cover'
+                className='hover:scale-105 transition-transform duration-500'
+              />
+            </div>
+          </div>
+
+          {/* Lado Derecho: Contenido de texto y stats */}
+          <div className='w-full md:w-1/2 space-y-8'>
+            <div className='space-y-4'>
+              <h2 className='text-5xl md:text-6xl font-bold'>
+                Why{" "}
+                <span style={{ color: "var(--color-classic-taupe)" }}>
+                  Hire me?
+                </span>
+              </h2>
+              <p className='text-lg  leading-relaxed max-w-lg'>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
+                lacus nunc, posuere in justo vulputate, bibendum sodales.
+              </p>
+            </div>
+
+            {/* Estadísticas */}
+            <div className='grid grid-cols-2 gap-8'>
+              <div className='space-y-1'>
+                <h3 className='text-4xl font-bold '>450+</h3>
+                <p className='text-[#C5B49D] font-medium '>Project Completed</p>
+              </div>
+              <div className='space-y-1'>
+                <h3 className='text-4xl font-bold '>450+</h3>
+                <p className='text-[#C5B49D] font-medium '>Project Completed</p>
+              </div>
+            </div>
+
+            {/* Botón */}
+            <div className='pt-4'>
+              <button className='cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'>
+                Hire me
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className='max-w-7xl mx-auto px-4 py-12 font-sans '>
+        {/* Header */}
+        <div className='flex justify-between items-end mb-10'>
+          <h2 className='text-4xl md:text-6xl font-bold leading-tight'>
+            Lets have a look at <br />
+            <span className='text-[#c4b5a2]'>my Portfolio</span>
+          </h2>
+          <button className='hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'>
+            See All
+          </button>
+        </div>
+
+        {/* Slider Area */}
+        <div className='relative overflow-hidden group'>
+          <div className='flex gap-6 transition-transform duration-500 ease-in-out'>
+            {[1, 2].map((item) => (
+              <div
+                key={item}
+                className='min-w-full md:min-w-[48%] relative rounded-[2rem] overflow-hidden shadow-sm'
+              >
+                <img
+                  src={projects[0].image}
+                  alt='Project Preview'
+                  className='w-full h-[300px] md:h-[450px] object-cover'
+                />
+                <div className='absolute bottom-8 left-8'>
+                  <h3 className='text-white text-5xl font-bold opacity-90 tracking-tight'>
+                    Lirante
+                  </h3>
+                </div>
+                {/* Botón flotante en la imagen */}
+                <div className='absolute top-6 right-6 bg-white/80 backdrop-blur-sm p-3 rounded-full cursor-pointer hover:bg-white transition-all'>
+                  <ChevronRight className='w-6 h-6 ' />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Pagination Dots */}
+        <div className='flex justify-center gap-2 mt-8'>
+          {[0, 1, 2, 3].map((dot) => (
+            <span
+              key={dot}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                dot === 0 ? "w-8 bg-[#c4b5a2]" : "w-2 bg-gray-200"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Categories / Tags */}
+        <div className='flex flex-wrap justify-center gap-3 mt-10'>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className='px-6 py-2.5 rounded-full bg-[#eeeadd]  text-sm font-medium hover:bg-[#e4dfcf] transition-colors'
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Project Info Section */}
+        <div className='mt-12 text-center max-w-3xl mx-auto'>
+          <div className='flex items-center justify-center gap-4 mb-4'>
+            <h3 className='text-3xl md:text-4xl font-bold'>
+              {projects[0].title}
+            </h3>
+            <div className='bg-[#c4b5a2] p-2 rounded-full text-white'>
+              <ArrowUpRight size={24} />
+            </div>
+          </div>
+          <p className=' leading-relaxed text-sm md:text-base'>
+            {projects[0].description}
+          </p>
+        </div>
       </section>
     </main>
   );
