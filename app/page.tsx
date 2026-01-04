@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
+import AlertCard, { AlertType } from "./components/common/AlertCard";
 import {  Mail, Star, Award, ShieldCheck,ArrowUpRight, ChevronRight } from "lucide-react";
 
 export default function Home() {
@@ -11,6 +12,92 @@ export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const portfolioScrollRef = useRef<HTMLDivElement>(null);
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
+  const [email, setEmail] = useState("");
+  const [alert, setAlert] = useState<{
+    type: AlertType;
+    title: string;
+    message: string;
+    isVisible: boolean;
+  }>({
+    type: "success",
+    title: "",
+    message: "",
+    isVisible: false,
+  });
+
+  const showAlert = (
+    type: AlertType,
+    title: string,
+    message: string
+  ) => {
+    setAlert({ type, title, message, isVisible: true });
+    // Auto-close después de 5 segundos
+    setTimeout(() => {
+      setAlert((prev) => ({ ...prev, isVisible: false }));
+    }, 5000);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email.trim()) {
+      showAlert(
+        "warning",
+        "Missing Information",
+        "Please enter your email address."
+      );
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showAlert(
+        "error",
+        "Invalid Email",
+        "Please enter a valid email address."
+      );
+      return;
+    }
+
+    const messageContent = `
+Someone is interested in your service and has provided their email:
+
+Email: ${email}
+
+Please reach out to them to proceed further.
+`;
+
+    const payload = { message: messageContent };
+
+    try {
+      const response = await fetch("https://formspree.io/f/xrebrjyo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        showAlert(
+          "success",
+          "Message Sent!",
+          "Your email has been sent successfully. We'll get back to you soon!"
+        );
+        setEmail("");
+      } else {
+        showAlert(
+          "error",
+          "Submission Failed",
+          "Failed to send the email. Please try again."
+        );
+      }
+    } catch (err) {
+      showAlert(
+        "error",
+        "Error Occurred",
+        `An error occurred. Please try again.`
+      );
+    }
+  };
 
   const experiences = [
     {
@@ -907,19 +994,26 @@ export default function Home() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm">
-            <div className="bg-[#FDEEDC] p-2 rounded-full hidden sm:block">
-              <Mail className="w-5 h-5 text-[#C5B49D]" />
+          <form onSubmit={handleSubmit}>
+            <div className="flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm">
+              <div className="bg-[#FDEEDC] p-2 rounded-full hidden sm:block">
+                <Mail className="w-5 h-5 text-[#C5B49D]" />
+              </div>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter Email Address"
+                className="flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400"
+              />
+              <button 
+                type="submit"
+                className=" cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors"
+              >
+                Send
+              </button>
             </div>
-            <input
-              type="email"
-              placeholder="Enter Email Address"
-              className="flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400"
-            />
-            <button className=" cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors">
-              Send
-            </button>
-          </div>
+          </form>
         </motion.div>
 
         {/* --- Stats / Badges --- */}
@@ -992,6 +1086,15 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    {/* Alert Card */}
+    <AlertCard
+      type={alert.type}
+      title={alert.title}
+      message={alert.message}
+      isVisible={alert.isVisible}
+      onClose={() => setAlert((prev) => ({ ...prev, isVisible: false }))}
+    />
     </main>
   );
 }
