@@ -118,7 +118,7 @@ Please reach out to them to proceed further.
                 alt='ANAPE Logo'
                 width={40}
                 height={40}
-                className='mb-4'
+                className='mb-4 hover:opacity-80 transition-opacity'
               />
             </Link>
             <p className=' text-lg leading-relaxed max-w-md'>
@@ -129,8 +129,6 @@ Please reach out to them to proceed further.
             <div className='flex gap-4'>
               {[Linkedin].map((Icon, index) => (
                 <a
-                  target='_blank'
-                  rel='noopener noreferrer'
                   key={index}
                   href='https://www.linkedin.com/in/ana-sofia-pati%C3%B1o-19a0a8237/'
                   className='p-2 hover:text-[#C5B49D] transition-colors'

@@ -58,7 +58,7 @@ const FloatingHeader: React.FC = () => {
                 alt='ANAPE Logo'
                 width={30}
                 height={30}
-                className='mr-3'
+                className='hover:opacity-80 transition-opacity'
               />
             </Link>
           </div>
