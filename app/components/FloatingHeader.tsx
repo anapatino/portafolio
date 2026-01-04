@@ -3,10 +3,10 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
-  { name: "About", href: "#" },
-  { name: "Service", href: "#" },
-  { name: "Project", href: "#" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/about" },
+  { name: "Service", href: "/service" },
+  { name: "Project", href: "/project" },
+  { name: "Contact", href: "/contact" },
 ];
 
 const FloatingHeader: React.FC = () => {
@@ -50,7 +50,8 @@ const FloatingHeader: React.FC = () => {
           </div>
 
           <div className='flex-1 flex justify-center'>
-            <span
+            <a href="/">
+                <span
               className={`font-bold text-2xl tracking-[0.2em] uppercase transition-colors duration-300 ${
                 scrolled ? "text-black" : "text-black"
               }`}
@@ -58,6 +59,8 @@ const FloatingHeader: React.FC = () => {
             >
               ANAPE
             </span>
+            </a>
+          
           </div>
 
           <div className='flex-1 flex justify-center space-x-12'>
