@@ -1,40 +1,43 @@
 "use client";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
-import { ArrowUpRight, ChevronRight, ChevronLeft } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsToShow, setItemsToShow] = useState(3);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const portfolioScrollRef = useRef<HTMLDivElement>(null);
+  const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
+
   const experiences = [
     {
       company: "Grownet UK",
       location: "Londres, Inglaterra",
       period: "Abril 2024 - Presente",
-      role: "Experience Designer",
+      role: "Frontend Developer",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis lacus nunc, posuere in justo vulputate, bibendum sodales.",
-      dotColor: "#C5B49D", // Color crema/café claro
+        "Frontend developer with experience in Next.js as framework, based on React. Occasionally, I have worked on the implementation of modules in React Native. In addition, I provide support in version control with Git and in the implementation of projects in Vercel",
+      dotColor: "#C5B49D",
     },
     {
       company: "Freelance",
       location: "Colombia",
       period: "January 2020 – Abril 2024",
-      role: "UI/UX Designer",
+      role: "Developer React & UI/UX Designer",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis lacus nunc, posuere in justo vulputate, bibendum sodales.",
+        "As a freelance developer, I have designed and developed various web and mobile applications, adapting to each project's needs.",
       dotColor: "#1A1A1A", // Negro
     },
     {
       company: "Maiz",
       location: "United States",
       period: "July 2024 - August 2024",
-      role: "Lead UX Designer",
+      role: "Web Platform Development",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis lacus nunc, posuere in justo vulputate, bibendum sodales.",
+        "Development of a web platform for Maíz restaurant with React and Next.js, deployed in Vercel. Firebase was used for user authentication and Cloud Firestore for data storage",
       dotColor: "#C5B49D",
     },
   ];
@@ -75,6 +78,117 @@ export default function Home() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Manejo de scroll horizontal con rueda del mouse y arrastre para Portfolio
+  useEffect(() => {
+    const portfolioContainer = portfolioScrollRef.current;
+    if (!portfolioContainer) return;
+
+    let isDown = false;
+    let startX: number;
+    let scrollLeft: number;
+    let hasMoved = false;
+
+    // Funcionalidad de arrastrar con el mouse (drag to scroll)
+    const handleMouseDown = (e: MouseEvent) => {
+      // Solo permitir arrastrar en web (pantallas medianas y grandes)
+      if (window.innerWidth >= 640) {
+        isDown = true;
+        hasMoved = false;
+        portfolioContainer.style.cursor = 'grabbing';
+        portfolioContainer.style.userSelect = 'none';
+        startX = e.pageX - portfolioContainer.offsetLeft;
+        scrollLeft = portfolioContainer.scrollLeft;
+      }
+    };
+
+    const handleMouseLeave = () => {
+      isDown = false;
+      hasMoved = false;
+      portfolioContainer.style.cursor = 'grab';
+      portfolioContainer.style.userSelect = '';
+    };
+
+    const handleMouseUp = () => {
+      if (hasMoved) {
+        // Prevenir clicks durante un breve periodo después del arrastre
+        setTimeout(() => {
+          hasMoved = false;
+        }, 100);
+      } else {
+        hasMoved = false;
+      }
+      isDown = false;
+      portfolioContainer.style.cursor = 'grab';
+      portfolioContainer.style.userSelect = '';
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      if (hasMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDown) return;
+      const x = e.pageX - portfolioContainer.offsetLeft;
+      const walk = (x - startX) * 2; // Velocidad del scroll
+      
+      if (Math.abs(walk) > 3) {
+        hasMoved = true;
+        e.preventDefault();
+        portfolioContainer.scrollLeft = scrollLeft - walk;
+      }
+    };
+
+    // Funcionalidad de scroll con rueda del mouse
+    const handleWheel = (e: WheelEvent) => {
+      // Solo aplicar en web (pantallas medianas y grandes)
+      if (window.innerWidth >= 640) {
+        // Prevenir scroll vertical cuando hay scroll horizontal disponible
+        const canScrollHorizontal = 
+          portfolioContainer.scrollWidth > portfolioContainer.clientWidth;
+        
+        if (canScrollHorizontal) {
+          const maxScroll = portfolioContainer.scrollWidth - portfolioContainer.clientWidth;
+          const currentScroll = portfolioContainer.scrollLeft;
+          
+          // Si estamos al inicio o al final, permitir scroll vertical normal
+          if (
+            (currentScroll <= 0 && e.deltaY < 0) ||
+            (currentScroll >= maxScroll && e.deltaY > 0)
+          ) {
+            return; // Permitir scroll vertical normal
+          }
+          
+          // Convertir scroll vertical en horizontal
+          e.preventDefault();
+          portfolioContainer.scrollLeft += e.deltaY;
+        }
+      }
+    };
+
+    // Agregar estilos iniciales
+    portfolioContainer.style.cursor = 'grab';
+    
+    // Event listeners
+    portfolioContainer.addEventListener('mousedown', handleMouseDown);
+    portfolioContainer.addEventListener('mouseleave', handleMouseLeave);
+    portfolioContainer.addEventListener('mouseup', handleMouseUp);
+    portfolioContainer.addEventListener('mousemove', handleMouseMove);
+    portfolioContainer.addEventListener('click', handleClick, true); // Use capture phase
+    portfolioContainer.addEventListener("wheel", handleWheel, { passive: false });
+
+    return () => {
+      portfolioContainer.removeEventListener('mousedown', handleMouseDown);
+      portfolioContainer.removeEventListener('mouseleave', handleMouseLeave);
+      portfolioContainer.removeEventListener('mouseup', handleMouseUp);
+      portfolioContainer.removeEventListener('mousemove', handleMouseMove);
+      portfolioContainer.removeEventListener('click', handleClick, true);
+      portfolioContainer.removeEventListener("wheel", handleWheel);
+    };
+  }, []);
+
   const totalDots = services.length - itemsToShow + 1;
 
   /* =======================
@@ -104,23 +218,50 @@ export default function Home() {
     }
   };
 
-  const categories = [
-    "Landing Page",
-    "Product Design",
-    "Animation",
-    "Glassmorphism",
-    "Cards",
-  ];
-
   const projects = [
     {
       id: 1,
       title: "Lirante - Food Delivery Solution",
+      shortName: "Lirante",
       image: "/home/ui-ux-preview.png",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed congue interdum ligula a dignissim. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "A comprehensive solution for delivery management, focusing on optimizing routes and user experience.",
+      categories: ["Product Design", "Mobile App", "UX Research"],
+      link:"/projects/",
     },
-    // Añade más proyectos aquí para el carrusel
+    {
+      id: 2,
+      title: "EcoGrow - E-commerce Platform",
+      shortName: "EcoGrow",
+      image: "/home/web-design-preview.png",
+      description:
+        "An eco-friendly marketplace designed with sustainability in mind, featuring a seamless checkout process.",
+      categories: ["Web Design", "E-commerce", "Glassmorphism"],
+      link:"/projects/",
+
+    },
+    {
+      id: 3,
+      title: "FitTrack - Mobile Fitness App",
+      shortName: "FitTrack",
+      image: "/home/landing-preview.png",
+      description:
+        "Advanced fitness tracking application with real-time data visualization and social features.",
+      categories: ["Animation", "Mobile App", "Health Tech"],
+      link:"/projects/",
+
+    },
+    {
+      id: 4,
+      title: "Zenith - Banking Dashboard",
+      shortName: "Zenith",
+      image: "/home/ui-ux-preview.png",
+      description:
+        "A secure and intuitive financial dashboard that simplifies complex transaction data.",
+      categories: ["Dashboard", "UI Design", "Fintech"],
+      link:"/projects/",
+
+    },
   ];
 
   return (
@@ -138,7 +279,6 @@ export default function Home() {
                 >
                   Hello!
                 </span>
-                {/* Líneas decorativas tipo "saludo" */}
                 <svg
                   width='70'
                   height='60'
@@ -177,9 +317,7 @@ export default function Home() {
             </h2>
           </div>
 
-          {/* --- Contenido Principal (Responsive Grid/Flex) --- */}
           <div className='flex flex-col lg:flex-row items-center justify-center  lg:items-start lg:space-x-12 max-w-5xl mx-auto'>
-            {/* 1. Cita y Descripción */}
             <div className='w-[80%] sm:w-[60%]  lg:w-[30%] mb-10 lg:mb-0 mt-10  order-2 lg:order-1 text-center lg:text-left '>
               <blockquote className='flex flex-row lg:flex-col items-center lg:items-start'>
                 <span className='mb-0 text-7xl font-serif hidden sm:block'>
@@ -192,9 +330,7 @@ export default function Home() {
               </blockquote>
             </div>
 
-            {/* 2. Imagen Circular y Botones */}
             <div className='relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full  shadow-2xl order-1 lg:order-2 mb-14 sm:mb-10'>
-              {/* Utiliza el componente next/image para optimización */}
               <Image
                 src={"/home/background-anape.jpeg"}
                 alt='Ana, Frontend Developer'
@@ -203,22 +339,21 @@ export default function Home() {
                 className='rounded-full'
               />
 
-              {/* Contenedor de Botones - Centrado en la parte inferior */}
               <div className='absolute inset-x-0 -bottom-4 flex justify-center z-10 pointer-events-auto'>
-                {/* Contenedor Principal con Efecto Glass */}
                 <div
                   className='flex items-center rounded-full p-1.5 transition-all duration-300 backdrop-blur-md border border-white/20'
                   style={{
-                    backgroundColor: "rgba(255, 255, 255, 0.05)", // Fondo casi transparente
+                    backgroundColor: "rgba(255, 255, 255, 0.05)",
                     boxShadow: `
             0 0 0 1px rgba(255, 255, 255, 0.1), 
             0 8px 32px 0 rgba(0, 0, 0, 0.36)
           `,
                   }}
                 >
-                  {/* Botón Portfolio (El botón con color) */}
                   <a
-                    href='#'
+                    href='/resume.pdf'
+                    target='_blank'
+                    rel='noopener noreferrer'
                     className='min-w-[150px] group flex items-center justify-center h-10 px-8 rounded-full font-medium text-lg transition-all duration-300 hover:brightness-110 active:scale-95'
                     style={{
                       backgroundColor: "var(--color-classic-taupe)",
@@ -226,7 +361,7 @@ export default function Home() {
                       boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
                     }}
                   >
-                    Portfolio
+                    Resume
                     <svg
                       className='ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1'
                       width='22'
@@ -266,7 +401,7 @@ export default function Home() {
                 <span>★</span>
               </div>
               {/* Texto de Experiencia */}
-              <h3 className='text-5xl font-extrabold text-black'>4 Years</h3>
+              <h3 className='text-5xl font-extrabold text-black'>3 Years</h3>
               <p className='text-lg '>Experience</p>
             </div>
           </div>
@@ -311,7 +446,7 @@ export default function Home() {
                     >
                       {exp.location}
                     </p>
-                    <p className='text-black font-medium mt-2'>{exp.period}</p>
+                    <span className='text-black font-medium mt-2' style={{ fontFamily: "Poppins, sans-serif" }}>{exp.period}</span>
                   </div>
 
                   {/* Círculo Central (Punto de la línea de tiempo) */}
@@ -522,20 +657,19 @@ export default function Home() {
                 </span>
               </h2>
               <p className='text-lg  leading-relaxed max-w-lg'>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
-                lacus nunc, posuere in justo vulputate, bibendum sodales.
+              My experience working in international environments allows me to quickly adapt to global standards and successfully manage multiple tasks simultaneously. I have demonstrated a strong commitment to delivering results, leading projects from conception to final deployment in diverse sectors.
               </p>
             </div>
 
             {/* Estadísticas */}
             <div className='grid grid-cols-2 gap-8'>
               <div className='space-y-1'>
-                <h3 className='text-4xl font-bold '>450+</h3>
-                <p className='text-[#C5B49D] font-medium '>Project Completed</p>
+                <h3 className='text-4xl font-bold '>3+ Years</h3>
+                <p className='text-[#C5B49D] font-medium '   style={{ fontFamily: " poppins" }}>Experience</p>
               </div>
               <div className='space-y-1'>
-                <h3 className='text-4xl font-bold '>450+</h3>
-                <p className='text-[#C5B49D] font-medium '>Project Completed</p>
+                <h3 className='text-4xl font-bold '>Global Reach</h3>
+                <p className='text-[#C5B49D] font-medium '  style={{ fontFamily: " poppins" }}>UK-based projects</p>
               </div>
             </div>
 
@@ -548,83 +682,116 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <section className='max-w-7xl mx-auto px-4 py-12 font-sans '>
+      <section className='max-w-7xl mx-auto px-4 py-12 font-sans'>
         {/* Header */}
         <div className='flex justify-between items-end mb-10'>
           <h2 className='text-4xl md:text-6xl font-bold leading-tight'>
             Lets have a look at <br />
             <span className='text-[#c4b5a2]'>my Portfolio</span>
           </h2>
-          <button className='hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'>
+          <button className='cursor-pointer hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'>
             See All
           </button>
         </div>
 
-        {/* Slider Area */}
-        <div className='relative overflow-hidden group'>
-          <div className='flex gap-6 transition-transform duration-500 ease-in-out'>
-            {[1, 2].map((item) => (
-              <div
-                key={item}
-                className='min-w-full md:min-w-[48%] relative rounded-[2rem] overflow-hidden shadow-sm'
+        {/* Slider Area - Ahora es un contenedor con scroll horizontal natural */}
+        <div className='relative group mb-8'>
+          <div 
+            ref={portfolioScrollRef}
+            className='flex gap-6 overflow-x-auto pb-4 scrollbar-hide snap-x scroll-smooth'
+          >
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                onClick={() => setSelectedProjectIndex(index)} // Solo cambia la info de abajo
+                whileTap={{ scale: 0.98 }}
+                className={`min-w-[85%] md:min-w-[48%] snap-center relative rounded-[2rem] overflow-hidden shadow-sm cursor-pointer border-4 transition-all duration-300 ${
+                  selectedProjectIndex === index
+                    ? "border-[#c4b5a2] opacity-100"
+                    : "border-transparent opacity-70 hover:opacity-90"
+                }`}
               >
                 <img
-                  src={projects[0].image}
-                  alt='Project Preview'
+                  src={project.image}
+                  alt={project.title}
                   className='w-full h-[300px] md:h-[450px] object-cover'
                 />
                 <div className='absolute bottom-8 left-8'>
                   <h3 className='text-white text-5xl font-bold opacity-90 tracking-tight'>
-                    Lirante
+                    {project.shortName}
                   </h3>
                 </div>
-                {/* Botón flotante en la imagen */}
-                <div className='absolute top-6 right-6 bg-white/80 backdrop-blur-sm p-3 rounded-full cursor-pointer hover:bg-white transition-all'>
-                  <ChevronRight className='w-6 h-6 ' />
-                </div>
-              </div>
+
+                {/* Indicador visual de "Seleccionado" */}
+                {selectedProjectIndex === index && (
+                  <motion.div
+                    layoutId='activeIndicator'
+                    className='absolute top-6 right-6 bg-[#c4b5a2] text-white p-3 rounded-full'
+                  >
+                    <ChevronRight className='w-6 h-6' />
+                  </motion.div>
+                )}
+              </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Pagination Dots */}
-        <div className='flex justify-center gap-2 mt-8'>
-          {[0, 1, 2, 3].map((dot) => (
-            <span
-              key={dot}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                dot === 0 ? "w-8 bg-[#c4b5a2]" : "w-2 bg-gray-200"
+        {/* Pagination Dots (Opcional, actúan como selectores rápidos) */}
+        <div className='flex justify-center gap-2 mb-10'>
+          {projects.map((_, dotIndex) => (
+            <button
+              key={dotIndex}
+              onClick={() => setSelectedProjectIndex(dotIndex)}
+              className={`cursor-pointer h-2 rounded-full transition-all duration-300 ${
+                dotIndex === selectedProjectIndex
+                  ? "w-8 bg-[#c4b5a2]"
+                  : "w-2 bg-gray-300"
               }`}
             />
           ))}
         </div>
 
-        {/* Categories / Tags */}
-        <div className='flex flex-wrap justify-center gap-3 mt-10'>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              className='px-6 py-2.5 rounded-full bg-[#eeeadd]  text-sm font-medium hover:bg-[#e4dfcf] transition-colors'
+        {/* Info Container - Aquí es donde ocurre la magia del cambio */}
+        <div className='min-h-[250px]'>
+          <AnimatePresence mode='wait'>
+            <motion.div
+              key={selectedProjectIndex}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className='text-center max-w-3xl mx-auto'
             >
-              {cat}
-            </button>
-          ))}
-        </div>
+              {/* Categories Dinámicas */}
+              <div className='flex flex-wrap justify-center gap-3 mb-8'>
+                {projects[selectedProjectIndex].categories.map((cat) => (
+                  <span
+                    key={cat}
+                    className='px-6 py-2 rounded-full bg-[#eeeadd] text-sm font-medium text-[#443A35]'
+                  >
+                    {cat}
+                  </span>
+                ))}
+              </div>
 
-        {/* Project Info Section */}
-        <div className='mt-12 text-center max-w-3xl mx-auto'>
-          <div className='flex items-center justify-center gap-4 mb-4'>
-            <h3 className='text-3xl md:text-4xl font-bold'>
-              {projects[0].title}
-            </h3>
-            <div className='bg-[#c4b5a2] p-2 rounded-full text-white'>
-              <ArrowUpRight size={24} />
-            </div>
-          </div>
-          <p className=' leading-relaxed text-sm md:text-base'>
-            {projects[0].description}
-          </p>
+              {/* Project Info */}
+              <div className='flex items-center justify-center gap-4 mb-4'>
+                <h3 className='text-3xl md:text-4xl font-bold'>
+                  {projects[selectedProjectIndex].title}
+                </h3>
+                <a href= {projects[selectedProjectIndex].link}>
+                <motion.div
+                  whileHover={{ rotate: 45 }}
+                  className='bg-[#c4b5a2] p-2 rounded-full text-white cursor-pointer'
+                >
+                  <ArrowUpRight size={24} />
+                </motion.div></a>
+              </div>
+              <p className='leading-relaxed text-sm md:text-base '>
+                {projects[selectedProjectIndex].description}
+              </p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
     </main>
