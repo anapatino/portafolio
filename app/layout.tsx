@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Urbanist, Poppins } from "next/font/google";
 import "./globals.css";
 import FloatingHeader from "./components/FloatingHeader";
+import Footer from "./components/Footer";
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",
@@ -38,6 +39,7 @@ export default function RootLayout({
       >
         <FloatingHeader />
         {children}
+        <Footer/>
       </body>
     </html>
   );

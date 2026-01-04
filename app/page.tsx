@@ -3,7 +3,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import {  Mail, Star, Award, ShieldCheck,ArrowUpRight, ChevronRight } from "lucide-react";
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -63,6 +63,15 @@ export default function Home() {
       image: "/home/ui-ux-preview.png",
       color: "bg-[#1A1A1A]",
     }, // Extra para probar carrusel
+  ];
+
+  const marqueeItems = [
+    "UX Design",
+    "App Design",
+    "Dashboard",
+    "Wireframe",
+    "User Research",
+    "Web Design",
   ];
 
   // Manejo de responsive para el carrusel
@@ -272,7 +281,12 @@ export default function Home() {
           {/* --- Títulos Principales --- */}
           <div className='text-center mb-16'>
             <div className='relative flex justify-center items-center mb-6'>
-              <div className='relative'>
+              <motion.div 
+                className='relative'
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
                 <span
                   className='block px-4 py-1 rounded-full border-1 border-black  text-black text-md font-bold shadow-sm'
                   style={{ fontFamily: "Urbanist, poppins" }}
@@ -306,31 +320,53 @@ export default function Home() {
                     strokeLinecap='round'
                   />
                 </svg>
-              </div>
+              </motion.div>
             </div>
-            <h1 className='text-6xl sm:text-7xl lg:text-8xl font-serif font-extrabold  mt-2'>
+            <motion.h1 
+              className='text-6xl sm:text-7xl lg:text-8xl font-serif font-extrabold  mt-2'
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
               I&apos;m{" "}
               <span style={{ color: "var(--color-classic-taupe)" }}>Ana</span>,
-            </h1>
-            <h2 className='text-4xl sm:text-5xl lg:text-6xl font-bold '>
+            </motion.h1>
+            <motion.h2 
+              className='text-4xl sm:text-5xl lg:text-6xl font-bold '
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
               Frontend Developer
-            </h2>
+            </motion.h2>
           </div>
 
           <div className='flex flex-col lg:flex-row items-center justify-center  lg:items-start lg:space-x-12 max-w-5xl mx-auto'>
-            <div className='w-[80%] sm:w-[60%]  lg:w-[30%] mb-10 lg:mb-0 mt-10  order-2 lg:order-1 text-center lg:text-left '>
+            <motion.div 
+              className='w-[80%] sm:w-[60%]  lg:w-[30%] mb-10 lg:mb-0 mt-10  order-2 lg:order-1 text-center lg:text-left '
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
               <blockquote className='flex flex-row lg:flex-col items-center lg:items-start'>
                 <span className='mb-0 text-7xl font-serif hidden sm:block'>
-                  “
+                “
                 </span>
-                <p className='ml-2  md:-mt-8 lg:ml-0 lg:mt-0   text-lg'>
+                <p className='ml-2  md:-mt-12 lg:ml-0 lg:mt-0   text-lg'>
                   Proactive and dynamic problem solver, efficiently handling
                   multiple tasks successfully.
                 </p>
               </blockquote>
-            </div>
+            </motion.div>
 
-            <div className='relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full  shadow-2xl order-1 lg:order-2 mb-14 sm:mb-10'>
+            <motion.div 
+              className='relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full  shadow-2xl order-1 lg:order-2 mb-14 sm:mb-10'
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
               <Image
                 src={"/home/background-anape.jpeg"}
                 alt='Ana, Frontend Developer'
@@ -387,10 +423,16 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* 3. Experiencia y Estrellas */}
-            <div className='lg:w-[25%] text-center lg:text-right order-3 lg:order-3 mt-2 lg:mt-10'>
+            <motion.div 
+              className='lg:w-[25%] text-center lg:text-right order-3 lg:order-3 mt-2 lg:mt-10'
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               {/* Estrellas */}
               <div className='flex justify-center lg:justify-end mb-2  text-2xl space-x-1'>
                 {/* Usa iconos de estrellas reales o un componente de estrella si usas una librería de iconos */}
@@ -403,7 +445,7 @@ export default function Home() {
               {/* Texto de Experiencia */}
               <h3 className='text-5xl font-extrabold text-black'>3 Years</h3>
               <p className='text-lg '>Experience</p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -411,7 +453,13 @@ export default function Home() {
       <section className=' py-20 px-6 md:px-10 overflow-hidden'>
         <div className='max-w-6xl mx-auto'>
           {/* Título de la sección */}
-          <h2 className='text-4xl md:text-6xl font-bold text-center mb-16 flex justify-center items-center gap-4'>
+          <motion.h2 
+            className='text-4xl md:text-6xl font-bold text-center mb-16 flex justify-center items-center gap-4'
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+          >
             <span className='text-black'>My Work</span>
             <span
               className='  font-medium'
@@ -419,7 +467,7 @@ export default function Home() {
             >
               Experience
             </span>
-          </h2>
+          </motion.h2>
 
           <div className='relative'>
             {/* Línea punteada central (Solo visible en Desktop) */}
@@ -495,7 +543,13 @@ export default function Home() {
           style={{ backgroundColor: "var(--color-umber)" }}
         >
           <div className='max-w-7xl mx-auto'>
-            <div className='flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-4'>
+            <motion.div 
+              className='flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-4'
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6 }}
+            >
               <h2 className='text-5xl md:text-7xl font-bold tracking-tight'>
                 My <span className='text-[#C5B49D]'>Services</span>
               </h2>
@@ -503,7 +557,7 @@ export default function Home() {
                 Web and mobile development, intuitive design, and effective
                 landing pages.
               </p>
-            </div>
+            </motion.div>
 
             {/* ================= CAROUSEL ================= */}
             <div className='relative'>
@@ -635,7 +689,13 @@ export default function Home() {
 
       <section className=' py-20 px-6 md:px-12'>
         <div className='max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12'>
-          <div className='w-full md:w-1/2 flex justify-center'>
+          <motion.div 
+            className='w-full md:w-1/2 flex justify-center'
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7 }}
+          >
             <div className='relative w-full aspect-square max-w-[450px] overflow-hidden rounded-[80px]'>
               <Image
                 src='/home/background-about-me.jpeg'
@@ -645,10 +705,16 @@ export default function Home() {
                 className='hover:scale-105 transition-transform duration-500'
               />
             </div>
-          </div>
+          </motion.div>
 
           {/* Lado Derecho: Contenido de texto y stats */}
-          <div className='w-full md:w-1/2 space-y-8'>
+          <motion.div 
+            className='w-full md:w-1/2 space-y-8'
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
             <div className='space-y-4'>
               <h2 className='text-5xl md:text-6xl font-bold'>
                 Why{" "}
@@ -663,28 +729,52 @@ export default function Home() {
 
             {/* Estadísticas */}
             <div className='grid grid-cols-2 gap-8'>
-              <div className='space-y-1'>
+              <motion.div 
+                className='space-y-1'
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
                 <h3 className='text-4xl font-bold '>3+ Years</h3>
                 <p className='text-[#C5B49D] font-medium '   style={{ fontFamily: " poppins" }}>Experience</p>
-              </div>
-              <div className='space-y-1'>
+              </motion.div>
+              <motion.div 
+                className='space-y-1'
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
                 <h3 className='text-4xl font-bold '>Global Reach</h3>
                 <p className='text-[#C5B49D] font-medium '  style={{ fontFamily: " poppins" }}>UK-based projects</p>
-              </div>
+              </motion.div>
             </div>
 
             {/* Botón */}
-            <div className='pt-4'>
+            <motion.div 
+              className='pt-4'
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+            >
               <button className='cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'>
                 Hire me
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
       <section className='max-w-7xl mx-auto px-4 py-12 font-sans'>
         {/* Header */}
-        <div className='flex justify-between items-end mb-10'>
+        <motion.div 
+          className='flex justify-between items-end mb-10'
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className='text-4xl md:text-6xl font-bold leading-tight'>
             Lets have a look at <br />
             <span className='text-[#c4b5a2]'>my Portfolio</span>
@@ -692,7 +782,7 @@ export default function Home() {
           <button className='cursor-pointer hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'>
             See All
           </button>
-        </div>
+        </motion.div>
 
         {/* Slider Area - Ahora es un contenedor con scroll horizontal natural */}
         <div className='relative group mb-8'>
@@ -794,6 +884,114 @@ export default function Home() {
           </AnimatePresence>
         </div>
       </section>
+
+      <section className=" pt-12 overflow-hidden">
+      {/* --- Contenido Principal --- */}
+      <div className="max-w-7xl mx-auto px-4 text-center mb-20">
+        <motion.h2 
+          className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] mb-4"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7 }}
+        >
+          Have an Awesome Project <br />
+          Idea? <span className="text-[#C5B49D]">Get in Touch</span>
+        </motion.h2>
+
+        {/* --- Input de Email --- */}
+        <motion.div 
+          className="relative max-w-2xl mx-auto mt-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <div className="flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm">
+            <div className="bg-[#FDEEDC] p-2 rounded-full hidden sm:block">
+              <Mail className="w-5 h-5 text-[#C5B49D]" />
+            </div>
+            <input
+              type="email"
+              placeholder="Enter Email Address"
+              className="flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400"
+            />
+            <button className=" cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors">
+              Send
+            </button>
+          </div>
+        </motion.div>
+
+        {/* --- Stats / Badges --- */}
+        <motion.div 
+          className=" flex flex-wrap justify-center items-center gap-6 md:gap-12 mt-10 text-sm font-medium text-gray-600"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <motion.div 
+            className="flex items-center gap-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.5 }}
+          >
+            <Star className="w-4 h-4 fill-current text-black" />
+            <span className="text-black" style={{ fontFamily: " poppins" }}>4.9/5 Average Ratings</span>
+          </motion.div>
+          <motion.div 
+            className="flex items-center gap-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.6 }}
+          >
+            <Award className="w-4 h-4 text-black" />
+            <span className="text-black" style={{ fontFamily: " poppins" }}>25+ Winning Awards</span>
+          </motion.div>
+          <motion.div 
+            className="flex items-center gap-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.7 }}
+          >
+            <ShieldCheck className="w-4 h-4 text-black" />
+            <span className="text-black"  style={{ fontFamily: " poppins" }}>Certified Product Designer</span>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* --- Cinta Infinita (Marquee) --- */}
+      <div className="relative py-10">
+        {/* Fondo Café de la cinta */}
+        <div className="absolute inset-0 bg-[#C5B49D] -skew-y-2 translate-y-4" />
+        
+        {/* Cinta Blanca */}
+        <div className="relative bg-white border-y border-gray-200 py-6 -rotate-2 overflow-hidden flex">
+          <motion.div
+            className="flex whitespace-nowrap gap-12 items-center"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{
+              ease: "linear",
+              duration: 20,
+              repeat: Infinity,
+            }}
+          >
+            {/* Duplicamos los items para que el loop sea infinito visualmente */}
+            {[...marqueeItems, ...marqueeItems].map((item, index) => (
+              <div key={index} className="flex items-center gap-12">
+                <h3 className="text-3xl md:text-5xl font-bold text-black  tracking-tighter italic">
+                  {item}
+                </h3>
+                <span className="text-3xl text-[#C5B49D] opacity-40">✦</span>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+    </section>
     </main>
   );
 }
