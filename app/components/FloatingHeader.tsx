@@ -1,6 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import Image from "next/image";
 
 const navItems = [
   { name: "About", href: "/about" },
@@ -50,17 +52,15 @@ const FloatingHeader: React.FC = () => {
           </div>
 
           <div className='flex-1 flex justify-center'>
-            <a href="/">
-                <span
-              className={`font-bold text-2xl tracking-[0.2em] uppercase transition-colors duration-300 ${
-                scrolled ? "text-black" : "text-black"
-              }`}
-              style={{ fontFamily: "Urbanist, sans-serif" }}
-            >
-              ANAPE
-            </span>
-            </a>
-          
+            <Link href='/'>
+              <Image
+                src='/logo-anape.svg'
+                alt='ANAPE Logo'
+                width={30}
+                height={30}
+                className='mr-3'
+              />
+            </Link>
           </div>
 
           <div className='flex-1 flex justify-center space-x-12'>
