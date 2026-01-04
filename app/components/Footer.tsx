@@ -1,12 +1,99 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { 
   Send,
   ArrowUpRight, 
   Linkedin
 } from "lucide-react";
+import AlertCard, { AlertType } from "./common/AlertCard";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [alert, setAlert] = useState<{
+    type: AlertType;
+    title: string;
+    message: string;
+    isVisible: boolean;
+  }>({
+    type: "success",
+    title: "",
+    message: "",
+    isVisible: false,
+  });
+
+  const showAlert = (
+    type: AlertType,
+    title: string,
+    message: string
+  ) => {
+    setAlert({ type, title, message, isVisible: true });
+    // Auto-close después de 5 segundos
+    setTimeout(() => {
+      setAlert((prev) => ({ ...prev, isVisible: false }));
+    }, 5000);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email.trim()) {
+      showAlert(
+        "warning",
+        "Missing Information",
+        "Please enter your email address."
+      );
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showAlert(
+        "error",
+        "Invalid Email",
+        "Please enter a valid email address."
+      );
+      return;
+    }
+
+    const messageContent = `
+Someone is interested in your service and has provided their email:
+
+Email: ${email}
+
+Please reach out to them to proceed further.
+`;
+
+    const payload = { message: messageContent };
+
+    try {
+      const response = await fetch("https://formspree.io/f/xrebrjyo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        showAlert(
+          "success",
+          "Message Sent!",
+          "Your email has been sent successfully. We'll get back to you soon!"
+        );
+        setEmail("");
+      } else {
+        showAlert(
+          "error",
+          "Submission Failed",
+          "Failed to send the email. Please try again."
+        );
+      }
+    } catch (err) {
+      showAlert(
+        "error",
+        "Error Occurred",
+        `An error occurred. Please try again.`
+      );
+    }
+  };
   return (
     <footer className="bg-black text-white pt-16 pb-8 px-4 sm:px-6 lg:px-8 rounded-t-4xl">
       <div className="max-w-7xl mx-auto">
@@ -16,10 +103,13 @@ const Footer = () => {
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-center md:text-left">
             Lets Connect there
           </h2>
-          <button className="cursor-pointer group flex items-center gap-2 bg-[#C5B49D] text-[#1A1A1A] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#b3a491] transition-all active:scale-95">
+          <a 
+            href="#contact"
+            className="cursor-pointer group flex items-center gap-2 bg-[#C5B49D] text-[#1A1A1A] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#b3a491] transition-all active:scale-95"
+          >
             Hire me 
             <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </button>
+          </a>
         </div>
 
         {/* Separador */}
@@ -73,16 +163,21 @@ const Footer = () => {
           {/* Newsletter */}
           <div className="md:col-span-3 space-y-4">
             <h4 className="text-xl font-semibold">Get the latest information</h4>
-            <div className="relative mt-4">
+            <form onSubmit={handleSubmit} className="relative mt-4">
               <input 
                 type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address" 
                 className="w-full bg-white text-black px-4 py-3 rounded-lg outline-none pr-12"
               />
-              <button className="absolute right-1 top-1 bottom-1 bg-[#C5B49D] text-[#1A1A1A] p-2 rounded-md hover:bg-[#b3a491] transition-colors">
+              <button 
+                type="submit"
+                className="absolute right-1 top-1 bottom-1 bg-[#C5B49D] text-[#1A1A1A] p-2 rounded-md hover:bg-[#b3a491] transition-colors"
+              >
                 <Send size={20} />
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -108,6 +203,15 @@ const Footer = () => {
         </div>
 
       </div>
+
+      {/* Alert Card */}
+      <AlertCard
+        type={alert.type}
+        title={alert.title}
+        message={alert.message}
+        isVisible={alert.isVisible}
+        onClose={() => setAlert((prev) => ({ ...prev, isVisible: false }))}
+      />
     </footer>
   );
 };

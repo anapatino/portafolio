@@ -503,7 +503,7 @@ Please reach out to them to proceed further.
 
                   {/* Botón Hire me (Transparente) */}
                   <a
-                    href='#'
+                    href='#contact'
                     className='min-w-[150px] flex items-center justify-center h-10 px-10 rounded-full font-medium text-lg text-white transition-all duration-300 hover:bg-white/10 active:scale-95'
                   >
                     Hire me
@@ -846,9 +846,9 @@ Please reach out to them to proceed further.
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.5 }}
             >
-              <button className='cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'>
+              <a href='#contact' className='inline-block cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'>
                 Hire me
-              </button>
+              </a>
             </motion.div>
           </motion.div>
         </div>
@@ -972,7 +972,7 @@ Please reach out to them to proceed further.
         </div>
       </section>
 
-      <section className=" pt-12 overflow-hidden">
+      <section id="contact" className=" pt-12 overflow-hidden">
       {/* --- Contenido Principal --- */}
       <div className="max-w-7xl mx-auto px-4 text-center mb-20">
         <motion.h2 

@@ -6,7 +6,7 @@ const navItems = [
   { name: "About", href: "#" },
   { name: "Service", href: "#" },
   { name: "Project", href: "#" },
-  { name: "Contact", href: "#" },
+  { name: "Contact", href: "#contact" },
 ];
 
 const FloatingHeader: React.FC = () => {
