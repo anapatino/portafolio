@@ -27,7 +27,7 @@ export default function Service() {
     },
     {
       title: "Mobile Apps",
-      image: "/home/ui-ux-preview.png",
+      image: "/home/mobile-design-preview.png",
       color: "bg-[#1A1A1A]",
       description:
         "Native and cross-platform mobile app development. Creating seamless mobile experiences with React Native and modern development practices.",
