@@ -148,10 +148,10 @@ Please reach out to them to proceed further.
           <div className='md:col-span-2 space-y-4'>
             <h4 className='text-xl font-semibold text-[#C5B49D]'>Navigation</h4>
             <ul className='space-y-3 text-gray-300'>
-              {["", "About Us", "Service", "Project"].map((item) => (
+              {["", "About", "Services", "Projects"].map((item) => (
                 <li key={item}>
                   <a
-                    href={`#${item.toLowerCase()}`}
+                    href={`/${item.toLowerCase()}`}
                     className='hover:text-white transition-colors'
                   >
                     {item}

@@ -6,8 +6,8 @@ import Image from "next/image";
 
 const navItems = [
   { name: "About", href: "/about" },
-  { name: "Service", href: "/service" },
-  { name: "Project", href: "/project" },
+  { name: "Services", href: "/services" },
+  { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
 ];
 

@@ -4,7 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
 import AlertCard, { AlertType } from "./components/common/AlertCard";
-import {  Mail, Star, Award, ShieldCheck,ArrowUpRight, ChevronRight } from "lucide-react";
+import {
+  Mail,
+  Star,
+  Award,
+  ShieldCheck,
+  ArrowUpRight,
+  ChevronRight,
+} from "lucide-react";
 
 export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -25,11 +32,7 @@ export default function Home() {
     isVisible: false,
   });
 
-  const showAlert = (
-    type: AlertType,
-    title: string,
-    message: string
-  ) => {
+  const showAlert = (type: AlertType, title: string, message: string) => {
     setAlert({ type, title, message, isVisible: true });
     // Auto-close después de 5 segundos
     setTimeout(() => {
@@ -132,11 +135,12 @@ Please reach out to them to proceed further.
   const services = [
     {
       title: "UI/ UX Design",
-      image: "/home/ui-ux-preview.png",
+      image: "/home/ui-preview.png",
+
       color: "bg-[#1A1A1A]",
     },
     {
-      title: "Web Design",
+      title: "Web Apps",
       image: "/home/web-design-preview.png",
       color: "bg-[#EAE3D9]",
     },
@@ -147,9 +151,9 @@ Please reach out to them to proceed further.
     },
     {
       title: "Mobile Apps",
-      image: "/home/ui-ux-preview.png",
+      image: "/home/mobile-design-preview.png",
       color: "bg-[#1A1A1A]",
-    }, // Extra para probar carrusel
+    },
   ];
 
   const marqueeItems = [
@@ -190,8 +194,8 @@ Please reach out to them to proceed further.
       if (window.innerWidth >= 640) {
         isDown = true;
         hasMoved = false;
-        portfolioContainer.style.cursor = 'grabbing';
-        portfolioContainer.style.userSelect = 'none';
+        portfolioContainer.style.cursor = "grabbing";
+        portfolioContainer.style.userSelect = "none";
         startX = e.pageX - portfolioContainer.offsetLeft;
         scrollLeft = portfolioContainer.scrollLeft;
       }
@@ -200,8 +204,8 @@ Please reach out to them to proceed further.
     const handleMouseLeave = () => {
       isDown = false;
       hasMoved = false;
-      portfolioContainer.style.cursor = 'grab';
-      portfolioContainer.style.userSelect = '';
+      portfolioContainer.style.cursor = "grab";
+      portfolioContainer.style.userSelect = "";
     };
 
     const handleMouseUp = () => {
@@ -214,8 +218,8 @@ Please reach out to them to proceed further.
         hasMoved = false;
       }
       isDown = false;
-      portfolioContainer.style.cursor = 'grab';
-      portfolioContainer.style.userSelect = '';
+      portfolioContainer.style.cursor = "grab";
+      portfolioContainer.style.userSelect = "";
     };
 
     const handleClick = (e: MouseEvent) => {
@@ -229,7 +233,7 @@ Please reach out to them to proceed further.
       if (!isDown) return;
       const x = e.pageX - portfolioContainer.offsetLeft;
       const walk = (x - startX) * 2; // Velocidad del scroll
-      
+
       if (Math.abs(walk) > 3) {
         hasMoved = true;
         e.preventDefault();
@@ -242,13 +246,14 @@ Please reach out to them to proceed further.
       // Solo aplicar en web (pantallas medianas y grandes)
       if (window.innerWidth >= 640) {
         // Prevenir scroll vertical cuando hay scroll horizontal disponible
-        const canScrollHorizontal = 
+        const canScrollHorizontal =
           portfolioContainer.scrollWidth > portfolioContainer.clientWidth;
-        
+
         if (canScrollHorizontal) {
-          const maxScroll = portfolioContainer.scrollWidth - portfolioContainer.clientWidth;
+          const maxScroll =
+            portfolioContainer.scrollWidth - portfolioContainer.clientWidth;
           const currentScroll = portfolioContainer.scrollLeft;
-          
+
           // Si estamos al inicio o al final, permitir scroll vertical normal
           if (
             (currentScroll <= 0 && e.deltaY < 0) ||
@@ -256,7 +261,7 @@ Please reach out to them to proceed further.
           ) {
             return; // Permitir scroll vertical normal
           }
-          
+
           // Convertir scroll vertical en horizontal
           e.preventDefault();
           portfolioContainer.scrollLeft += e.deltaY;
@@ -265,22 +270,24 @@ Please reach out to them to proceed further.
     };
 
     // Agregar estilos iniciales
-    portfolioContainer.style.cursor = 'grab';
-    
+    portfolioContainer.style.cursor = "grab";
+
     // Event listeners
-    portfolioContainer.addEventListener('mousedown', handleMouseDown);
-    portfolioContainer.addEventListener('mouseleave', handleMouseLeave);
-    portfolioContainer.addEventListener('mouseup', handleMouseUp);
-    portfolioContainer.addEventListener('mousemove', handleMouseMove);
-    portfolioContainer.addEventListener('click', handleClick, true); // Use capture phase
-    portfolioContainer.addEventListener("wheel", handleWheel, { passive: false });
+    portfolioContainer.addEventListener("mousedown", handleMouseDown);
+    portfolioContainer.addEventListener("mouseleave", handleMouseLeave);
+    portfolioContainer.addEventListener("mouseup", handleMouseUp);
+    portfolioContainer.addEventListener("mousemove", handleMouseMove);
+    portfolioContainer.addEventListener("click", handleClick, true); // Use capture phase
+    portfolioContainer.addEventListener("wheel", handleWheel, {
+      passive: false,
+    });
 
     return () => {
-      portfolioContainer.removeEventListener('mousedown', handleMouseDown);
-      portfolioContainer.removeEventListener('mouseleave', handleMouseLeave);
-      portfolioContainer.removeEventListener('mouseup', handleMouseUp);
-      portfolioContainer.removeEventListener('mousemove', handleMouseMove);
-      portfolioContainer.removeEventListener('click', handleClick, true);
+      portfolioContainer.removeEventListener("mousedown", handleMouseDown);
+      portfolioContainer.removeEventListener("mouseleave", handleMouseLeave);
+      portfolioContainer.removeEventListener("mouseup", handleMouseUp);
+      portfolioContainer.removeEventListener("mousemove", handleMouseMove);
+      portfolioContainer.removeEventListener("click", handleClick, true);
       portfolioContainer.removeEventListener("wheel", handleWheel);
     };
   }, []);
@@ -317,46 +324,45 @@ Please reach out to them to proceed further.
   const projects = [
     {
       id: 1,
-      title: "Lirante - Food Delivery Solution",
-      shortName: "Lirante",
-      image: "/home/ui-ux-preview.png",
+      title:
+        "Cotiznow - Materials and Quotations Management for Hardware Stores",
+      shortName: "Cotiznow",
+      image: "/home/mobile-design-preview.png",
       description:
-        "A comprehensive solution for delivery management, focusing on optimizing routes and user experience.",
+        "Mobile application for materials and quotations management in a hardware store, developed with Flutter and Firebase.",
       categories: ["Product Design", "Mobile App", "UX Research"],
-      link:"/projects/",
+      link: "/projects/",
     },
     {
       id: 2,
-      title: "EcoGrow - E-commerce Platform",
-      shortName: "EcoGrow",
+      title:
+        "Pegi - Information system for the management of degree processes in the system engineering program of the Universidad Popular del Cesar",
+      shortName: "Pegi",
       image: "/home/web-design-preview.png",
       description:
-        "An eco-friendly marketplace designed with sustainability in mind, featuring a seamless checkout process.",
-      categories: ["Web Design", "E-commerce", "Glassmorphism"],
-      link:"/projects/",
-
+        "Degree Management System - Universidad Popular del Cesar Development of a comprehensive platform for the automation and administration of degree processes in the Systems Engineering program. I implemented a robust architecture using Angular for a dynamic user interface and .NET Core on the backend, managing critical data in Postgres on AWS infrastructure.",
+      categories: [
+        "Web Design",
+        "Information System",
+        "Process Automation",
+        "Academic Management",
+      ],
+      link: "/projects/",
     },
     {
       id: 3,
-      title: "FitTrack - Mobile Fitness App",
-      shortName: "FitTrack",
-      image: "/home/landing-preview.png",
+      title: "Maíz Restaurant - Web Platform Development ",
+      shortName: "Maíz Restaurant",
+      image: "/home/maiz-restaurant-preview.png",
       description:
-        "Advanced fitness tracking application with real-time data visualization and social features.",
-      categories: ["Animation", "Mobile App", "Health Tech"],
-      link:"/projects/",
-
-    },
-    {
-      id: 4,
-      title: "Zenith - Banking Dashboard",
-      shortName: "Zenith",
-      image: "/home/ui-ux-preview.png",
-      description:
-        "A secure and intuitive financial dashboard that simplifies complex transaction data.",
-      categories: ["Dashboard", "UI Design", "Fintech"],
-      link:"/projects/",
-
+        "Development of a web platform for Maíz restaurant with React and Next.js, deployed in Vercel. Firebase was used for user authentication and Cloud Firestore for data storage.",
+      categories: [
+        "Frontend Development",
+        "User Authentication",
+        "Web Platform Development",
+        "online orders",
+      ],
+      link: "/projects/",
     },
   ];
 
@@ -368,7 +374,7 @@ Please reach out to them to proceed further.
           {/* --- Títulos Principales --- */}
           <div className='text-center mb-16'>
             <div className='relative flex justify-center items-center mb-6'>
-              <motion.div 
+              <motion.div
                 className='relative'
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -409,7 +415,7 @@ Please reach out to them to proceed further.
                 </svg>
               </motion.div>
             </div>
-            <motion.h1 
+            <motion.h1
               className='text-6xl sm:text-7xl lg:text-8xl font-serif font-extrabold  mt-2'
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -418,7 +424,7 @@ Please reach out to them to proceed further.
               I&apos;m{" "}
               <span style={{ color: "var(--color-classic-taupe)" }}>Ana</span>,
             </motion.h1>
-            <motion.h2 
+            <motion.h2
               className='text-4xl sm:text-5xl lg:text-6xl font-bold '
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -429,7 +435,7 @@ Please reach out to them to proceed further.
           </div>
 
           <div className='flex flex-col lg:flex-row items-center justify-center  lg:items-start lg:space-x-12 max-w-5xl mx-auto'>
-            <motion.div 
+            <motion.div
               className='w-[80%] sm:w-[60%]  lg:w-[30%] mb-10 lg:mb-0 mt-10  order-2 lg:order-1 text-center lg:text-left '
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -438,7 +444,7 @@ Please reach out to them to proceed further.
             >
               <blockquote className='flex flex-row lg:flex-col items-center lg:items-start'>
                 <span className='mb-0 text-7xl font-serif hidden sm:block'>
-                “
+                  “
                 </span>
                 <p className='ml-2  md:-mt-12 lg:ml-0 lg:mt-0   text-lg'>
                   Proactive and dynamic problem solver, efficiently handling
@@ -447,7 +453,7 @@ Please reach out to them to proceed further.
               </blockquote>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className='relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full  shadow-2xl order-1 lg:order-2 mb-14 sm:mb-10'
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -513,7 +519,7 @@ Please reach out to them to proceed further.
             </motion.div>
 
             {/* 3. Experiencia y Estrellas */}
-            <motion.div 
+            <motion.div
               className='lg:w-[25%] text-center lg:text-right order-3 lg:order-3 mt-2 lg:mt-10'
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -540,7 +546,7 @@ Please reach out to them to proceed further.
       <section className=' py-20 px-6 md:px-10 overflow-hidden'>
         <div className='max-w-6xl mx-auto'>
           {/* Título de la sección */}
-          <motion.h2 
+          <motion.h2
             className='text-4xl md:text-6xl font-bold text-center mb-16 flex justify-center items-center gap-4'
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -581,7 +587,12 @@ Please reach out to them to proceed further.
                     >
                       {exp.location}
                     </p>
-                    <span className='text-black font-medium mt-2' style={{ fontFamily: "Poppins, sans-serif" }}>{exp.period}</span>
+                    <span
+                      className='text-black font-medium mt-2'
+                      style={{ fontFamily: "Poppins, sans-serif" }}
+                    >
+                      {exp.period}
+                    </span>
                   </div>
 
                   {/* Círculo Central (Punto de la línea de tiempo) */}
@@ -630,7 +641,7 @@ Please reach out to them to proceed further.
           style={{ backgroundColor: "var(--color-umber)" }}
         >
           <div className='max-w-7xl mx-auto'>
-            <motion.div 
+            <motion.div
               className='flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-4'
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -776,7 +787,7 @@ Please reach out to them to proceed further.
 
       <section className=' py-20 px-6 md:px-12'>
         <div className='max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12'>
-          <motion.div 
+          <motion.div
             className='w-full md:w-1/2 flex justify-center'
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -795,7 +806,7 @@ Please reach out to them to proceed further.
           </motion.div>
 
           {/* Lado Derecho: Contenido de texto y stats */}
-          <motion.div 
+          <motion.div
             className='w-full md:w-1/2 space-y-8'
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -810,13 +821,17 @@ Please reach out to them to proceed further.
                 </span>
               </h2>
               <p className='text-lg  leading-relaxed max-w-lg'>
-              My experience working in international environments allows me to quickly adapt to global standards and successfully manage multiple tasks simultaneously. I have demonstrated a strong commitment to delivering results, leading projects from conception to final deployment in diverse sectors.
+                My experience working in international environments allows me to
+                quickly adapt to global standards and successfully manage
+                multiple tasks simultaneously. I have demonstrated a strong
+                commitment to delivering results, leading projects from
+                conception to final deployment in diverse sectors.
               </p>
             </div>
 
             {/* Estadísticas */}
             <div className='grid grid-cols-2 gap-8'>
-              <motion.div 
+              <motion.div
                 className='space-y-1'
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -824,9 +839,14 @@ Please reach out to them to proceed further.
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <h3 className='text-4xl font-bold '>3+ Years</h3>
-                <p className='text-[#C5B49D] font-medium '   style={{ fontFamily: " poppins" }}>Experience</p>
+                <p
+                  className='text-[#C5B49D] font-medium '
+                  style={{ fontFamily: " poppins" }}
+                >
+                  Experience
+                </p>
               </motion.div>
-              <motion.div 
+              <motion.div
                 className='space-y-1'
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -834,19 +854,27 @@ Please reach out to them to proceed further.
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
                 <h3 className='text-4xl font-bold '>Global Reach</h3>
-                <p className='text-[#C5B49D] font-medium '  style={{ fontFamily: " poppins" }}>UK-based projects</p>
+                <p
+                  className='text-[#C5B49D] font-medium '
+                  style={{ fontFamily: " poppins" }}
+                >
+                  UK-based projects
+                </p>
               </motion.div>
             </div>
 
             {/* Botón */}
-            <motion.div 
+            <motion.div
               className='pt-4'
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.5 }}
             >
-              <a href='#contact' className='inline-block cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'>
+              <a
+                href='#contact'
+                className='inline-block cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'
+              >
                 Hire me
               </a>
             </motion.div>
@@ -855,7 +883,7 @@ Please reach out to them to proceed further.
       </section>
       <section className='max-w-7xl mx-auto px-4 py-12 font-sans'>
         {/* Header */}
-        <motion.div 
+        <motion.div
           className='flex justify-between items-end mb-10'
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -873,7 +901,7 @@ Please reach out to them to proceed further.
 
         {/* Slider Area - Ahora es un contenedor con scroll horizontal natural */}
         <div className='relative group mb-8'>
-          <div 
+          <div
             ref={portfolioScrollRef}
             className='flex gap-6 overflow-x-auto pb-4 scrollbar-hide snap-x scroll-smooth'
           >
@@ -956,13 +984,14 @@ Please reach out to them to proceed further.
                 <h3 className='text-3xl md:text-4xl font-bold'>
                   {projects[selectedProjectIndex].title}
                 </h3>
-                <a href= {projects[selectedProjectIndex].link}>
-                <motion.div
-                  whileHover={{ rotate: 45 }}
-                  className='bg-[#c4b5a2] p-2 rounded-full text-white cursor-pointer'
-                >
-                  <ArrowUpRight size={24} />
-                </motion.div></a>
+                <a href={projects[selectedProjectIndex].link}>
+                  <motion.div
+                    whileHover={{ rotate: 45 }}
+                    className='bg-[#c4b5a2] p-2 rounded-full text-white cursor-pointer'
+                  >
+                    <ArrowUpRight size={24} />
+                  </motion.div>
+                </a>
               </div>
               <p className='leading-relaxed text-sm md:text-base '>
                 {projects[selectedProjectIndex].description}
@@ -972,129 +1001,135 @@ Please reach out to them to proceed further.
         </div>
       </section>
 
-      <section id="contact" className=" pt-12 overflow-hidden">
-      {/* --- Contenido Principal --- */}
-      <div className="max-w-7xl mx-auto px-4 text-center mb-20">
-        <motion.h2 
-          className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] mb-4"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-        >
-          Have an Awesome Project <br />
-          Idea? <span className="text-[#C5B49D]">Get in Touch</span>
-        </motion.h2>
-
-        {/* --- Input de Email --- */}
-        <motion.div 
-          className="relative max-w-2xl mx-auto mt-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <form onSubmit={handleSubmit}>
-            <div className="flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm">
-              <div className="bg-[#FDEEDC] p-2 rounded-full hidden sm:block">
-                <Mail className="w-5 h-5 text-[#C5B49D]" />
-              </div>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter Email Address"
-                className="flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400"
-              />
-              <button 
-                type="submit"
-                className=" cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors"
-              >
-                Send
-              </button>
-            </div>
-          </form>
-        </motion.div>
-
-        {/* --- Stats / Badges --- */}
-        <motion.div 
-          className=" flex flex-wrap justify-center items-center gap-6 md:gap-12 mt-10 text-sm font-medium text-gray-600"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <motion.div 
-            className="flex items-center gap-2"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.5 }}
+      <section id='contact' className=' pt-12 overflow-hidden'>
+        {/* --- Contenido Principal --- */}
+        <div className='max-w-7xl mx-auto px-4 text-center mb-20'>
+          <motion.h2
+            className='text-4xl md:text-6xl lg:text-7xl font-bold text-[#1A1A1A] mb-4'
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7 }}
           >
-            <Star className="w-4 h-4 fill-current text-black" />
-            <span className="text-black" style={{ fontFamily: " poppins" }}>4.9/5 Average Ratings</span>
-          </motion.div>
-          <motion.div 
-            className="flex items-center gap-2"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.6 }}
-          >
-            <Award className="w-4 h-4 text-black" />
-            <span className="text-black" style={{ fontFamily: " poppins" }}>25+ Winning Awards</span>
-          </motion.div>
-          <motion.div 
-            className="flex items-center gap-2"
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.7 }}
-          >
-            <ShieldCheck className="w-4 h-4 text-black" />
-            <span className="text-black"  style={{ fontFamily: " poppins" }}>Certified Product Designer</span>
-          </motion.div>
-        </motion.div>
-      </div>
+            Have an Awesome Project <br />
+            Idea? <span className='text-[#C5B49D]'>Get in Touch</span>
+          </motion.h2>
 
-      {/* --- Cinta Infinita (Marquee) --- */}
-      <div className="relative py-10">
-        {/* Fondo Café de la cinta */}
-        <div className="absolute inset-0 bg-[#C5B49D] -skew-y-2 translate-y-4" />
-        
-        {/* Cinta Blanca */}
-        <div className="relative bg-white border-y border-gray-200 py-6 -rotate-2 overflow-hidden flex">
+          {/* --- Input de Email --- */}
           <motion.div
-            className="flex whitespace-nowrap gap-12 items-center"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              ease: "linear",
-              duration: 20,
-              repeat: Infinity,
-            }}
+            className='relative max-w-2xl mx-auto mt-12'
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {/* Duplicamos los items para que el loop sea infinito visualmente */}
-            {[...marqueeItems, ...marqueeItems].map((item, index) => (
-              <div key={index} className="flex items-center gap-12">
-                <h3 className="text-3xl md:text-5xl font-bold text-black  tracking-tighter italic">
-                  {item}
-                </h3>
-                <span className="text-3xl text-[#C5B49D] opacity-40">✦</span>
+            <form onSubmit={handleSubmit}>
+              <div className='flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm'>
+                <div className='bg-[#FDEEDC] p-2 rounded-full hidden sm:block'>
+                  <Mail className='w-5 h-5 text-[#C5B49D]' />
+                </div>
+                <input
+                  type='email'
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder='Enter Email Address'
+                  className='flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400'
+                />
+                <button
+                  type='submit'
+                  className=' cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'
+                >
+                  Send
+                </button>
               </div>
-            ))}
+            </form>
+          </motion.div>
+
+          {/* --- Stats / Badges --- */}
+          <motion.div
+            className=' flex flex-wrap justify-center items-center gap-6 md:gap-12 mt-10 text-sm font-medium text-gray-600'
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <motion.div
+              className='flex items-center gap-2'
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              <Star className='w-4 h-4 fill-current text-black' />
+              <span className='text-black' style={{ fontFamily: " poppins" }}>
+                4.9/5 Average Ratings
+              </span>
+            </motion.div>
+            <motion.div
+              className='flex items-center gap-2'
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.6 }}
+            >
+              <Award className='w-4 h-4 text-black' />
+              <span className='text-black' style={{ fontFamily: " poppins" }}>
+                25+ Winning Awards
+              </span>
+            </motion.div>
+            <motion.div
+              className='flex items-center gap-2'
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.7 }}
+            >
+              <ShieldCheck className='w-4 h-4 text-black' />
+              <span className='text-black' style={{ fontFamily: " poppins" }}>
+                Certified Product Designer
+              </span>
+            </motion.div>
           </motion.div>
         </div>
-      </div>
-    </section>
 
-    {/* Alert Card */}
-    <AlertCard
-      type={alert.type}
-      title={alert.title}
-      message={alert.message}
-      isVisible={alert.isVisible}
-      onClose={() => setAlert((prev) => ({ ...prev, isVisible: false }))}
-    />
+        {/* --- Cinta Infinita (Marquee) --- */}
+        <div className='relative py-10'>
+          {/* Fondo Café de la cinta */}
+          <div className='absolute inset-0 bg-[#C5B49D] -skew-y-2 translate-y-4' />
+
+          {/* Cinta Blanca */}
+          <div className='relative bg-white border-y border-gray-200 py-6 -rotate-2 overflow-hidden flex'>
+            <motion.div
+              className='flex whitespace-nowrap gap-12 items-center'
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                ease: "linear",
+                duration: 20,
+                repeat: Infinity,
+              }}
+            >
+              {/* Duplicamos los items para que el loop sea infinito visualmente */}
+              {[...marqueeItems, ...marqueeItems].map((item, index) => (
+                <div key={index} className='flex items-center gap-12'>
+                  <h3 className='text-3xl md:text-5xl font-bold text-black  tracking-tighter italic'>
+                    {item}
+                  </h3>
+                  <span className='text-3xl text-[#C5B49D] opacity-40'>✦</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Alert Card */}
+      <AlertCard
+        type={alert.type}
+        title={alert.title}
+        message={alert.message}
+        isVisible={alert.isVisible}
+        onClose={() => setAlert((prev) => ({ ...prev, isVisible: false }))}
+      />
     </main>
   );
 }
