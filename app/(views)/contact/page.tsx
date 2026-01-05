@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Mail, Star, Award, ShieldCheck } from "lucide-react";
-import AlertCard , { AlertType } from "@/app/components/common/AlertCard";
+import AlertCard, { AlertType } from "@/app/components/common/AlertCard";
 
 export default function Contact() {
   const [email, setEmail] = useState("");
@@ -39,7 +39,11 @@ export default function Contact() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      showAlert("error", "Invalid Email", "Please enter a valid email address.");
+      showAlert(
+        "error",
+        "Invalid Email",
+        "Please enter a valid email address."
+      );
       return;
     }
 
@@ -75,25 +79,29 @@ Please reach out to them to proceed further.
         );
       }
     } catch (err) {
-      showAlert("error", "Error Occurred", `An error occurred. Please try again.`);
+      showAlert(
+        "error",
+        "Error Occurred",
+        `An error occurred. Please try again.`
+      );
     }
   };
 
   return (
-    <main className="min-h-screen pt-20 pb-20">
+    <main className='min-h-screen pt-20 pb-20'>
       {/* Hero Section */}
-      <section className="py-20 px-6 md:px-12">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className='py-20 px-6 md:px-12'>
+        <div className='max-w-4xl mx-auto text-center'>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
+            <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-4'>
               Have an Awesome Project <br />
               Idea? <span style={{ color: "#C5B49D" }}>Get in Touch</span>
             </h1>
-            <p className="text-lg mb-12 text-gray-600 leading-relaxed">
+            <p className='text-lg mb-12 text-gray-600 leading-relaxed'>
               Let&apos;s discuss your project and bring your vision to life.
             </p>
           </motion.div>
@@ -104,21 +112,21 @@ Please reach out to them to proceed further.
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <form onSubmit={handleSubmit} className="max-w-2xl mx-auto">
-              <div className="flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm">
-                <div className="bg-[#FDEEDC] p-2 rounded-full hidden sm:block">
-                  <Mail className="w-5 h-5 text-[#C5B49D]" />
+            <form onSubmit={handleSubmit} className='max-w-2xl mx-auto'>
+              <div className='flex items-center bg-white border border-[#E5E0D8] rounded-full p-2 pl-4 shadow-sm'>
+                <div className='bg-[#FDEEDC] p-2 rounded-full hidden sm:block'>
+                  <Mail className='w-5 h-5 text-[#C5B49D]' />
                 </div>
                 <input
-                  type="email"
+                  type='email'
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter Email Address"
-                  className="flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400"
+                  placeholder='Enter Email Address'
+                  className='flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400'
                 />
                 <button
-                  type="submit"
-                  className="cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors"
+                  type='submit'
+                  className='cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'
                 >
                   Send
                 </button>
@@ -128,45 +136,54 @@ Please reach out to them to proceed further.
 
           {/* Stats */}
           <motion.div
-            className="flex flex-wrap justify-center items-center gap-6 md:gap-12 mt-12"
+            className='flex flex-wrap justify-center items-center gap-6 md:gap-12 mt-12'
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
           >
             <motion.div
-              className="flex items-center gap-2"
+              className='flex items-center gap-2'
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.5 }}
             >
-              <Star className="w-4 h-4 fill-current text-black" />
-              <span className="text-black font-medium" style={{ fontFamily: "poppins" }}>
+              <Star className='w-4 h-4 fill-current text-black' />
+              <span
+                className='text-black font-medium'
+                style={{ fontFamily: "poppins" }}
+              >
                 4.9/5 Average Ratings
               </span>
             </motion.div>
             <motion.div
-              className="flex items-center gap-2"
+              className='flex items-center gap-2'
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.6 }}
             >
-              <Award className="w-4 h-4 text-black" />
-              <span className="text-black font-medium" style={{ fontFamily: "poppins" }}>
-                25+ Winning Awards
+              <Award className='w-4 h-4 text-black' />
+              <span
+                className='text-black font-medium'
+                style={{ fontFamily: "poppins" }}
+              >
+                Global Standard
               </span>
             </motion.div>
             <motion.div
-              className="flex items-center gap-2"
+              className='flex items-center gap-2'
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.7 }}
             >
-              <ShieldCheck className="w-4 h-4 text-black" />
-              <span className="text-black font-medium" style={{ fontFamily: "poppins" }}>
-                Certified Product Designer
+              <ShieldCheck className='w-4 h-4 text-black' />
+              <span
+                className='text-black font-medium'
+                style={{ fontFamily: "poppins" }}
+              >
+                100% Multi-platform
               </span>
             </motion.div>
           </motion.div>
@@ -184,4 +201,3 @@ Please reach out to them to proceed further.
     </main>
   );
 }
-

@@ -1074,7 +1074,7 @@ Please reach out to them to proceed further.
             >
               <Award className='w-4 h-4 text-black' />
               <span className='text-black' style={{ fontFamily: " poppins" }}>
-                25+ Winning Awards
+                Global Standard
               </span>
             </motion.div>
             <motion.div
@@ -1086,7 +1086,7 @@ Please reach out to them to proceed further.
             >
               <ShieldCheck className='w-4 h-4 text-black' />
               <span className='text-black' style={{ fontFamily: " poppins" }}>
-                Certified Product Designer
+                100% Multi-platform{" "}
               </span>
             </motion.div>
           </motion.div>
