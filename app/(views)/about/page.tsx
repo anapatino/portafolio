@@ -1,47 +1,30 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Award, GraduationCap } from "lucide-react";
+import { MapPin, Award, GraduationCap } from "lucide-react";
 
 export default function About() {
   const universityTravels = [
     {
-      university: "MIT Media Lab",
-      location: "Cambridge, USA",
-      image: "/about/mit-visit.jpg",
-      description: "Research visit focusing on human-computer interaction.",
-    },
-    {
-      university: "Oxford University",
-      location: "Oxford, UK",
-      image: "/about/oxford.jpg",
+      university: "SENA Medellín",
+      location: "Antioquia, Colombia",
+      image: "/about/sena-medellin.jpeg",
       description:
-        "International seminar on sustainable software architecture.",
+        "I began my career with a global mindset at SENA Medellín, Antioquia. This experience marked my first step into the entrepreneurial ecosystem, allowing me to explore the world of business and innovation up close.",
     },
     {
-      university: "Universidad de los Andes",
-      location: "Bogotá, Colombia",
-      image: "/about/uniandes.jpg",
+      university: "Polytechnic University Jaime Isaza Cadavid",
+      location: "Antioquia, Colombia",
+      image: "/about/polytechnic-university-jaime.jpeg",
       description:
-        "Guest student at the Innovation and Entrepreneurship summit.",
-    },
-  ];
-
-  const events = [
-    {
-      title: "Google DevFest 2024",
-      role: "Participant & Learner",
-      date: "Nov 2024",
-      description: "Deep dive into Cloud Computing and Gemini AI models.",
-      icon: <Star size={20} />,
+        "Exploring the cutting edge of IT talent at the Jaime Isaza Cadavid Polytechnic in Medellín. During this experience, I delved into the potential of Artificial Intelligence and Virtual Reality, interacting with immersive environments and AI games.",
     },
     {
-      title: "Hackathon: Future Cities",
-      role: "Lead Developer (2nd Place)",
-      date: "Sept 2024",
+      university: "University of Antioquia",
+      location: "Antioquia, Colombia",
+      image: "/about/university-antioquia.jpeg",
       description:
-        "Built an IoT solution for urban waste management in 48 hours.",
-      icon: <Award size={20} />,
+        "I participated in an academic tour of the University of Antioquia, exploring the Faculty of Engineering and delving into the dynamics of Game Development.",
     },
   ];
 
@@ -140,64 +123,6 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* --- NUEVA SECCIÓN: EVENTS & HACKATHONS --- */}
-      <section className='py-20 px-6 md:px-12'>
-        <div className='max-w-6xl mx-auto'>
-          <div className='text-center mb-16'>
-            <h2 className='text-4xl md:text-5xl font-bold mb-4'>
-              Tech Community <span className='text-[#C5B49D]'>& Events</span>
-            </h2>
-            <p className='text-gray-500'>
-              Where I grow, share, and build with others.
-            </p>
-          </div>
-
-          <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
-            {events.map((event, index) => (
-              <motion.div
-                key={index}
-                className='flex gap-6 p-8 rounded-[40px] bg-[#1A1A1A] text-white'
-                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className='bg-[#C5B49D] p-4 h-fit rounded-2xl text-white'>
-                  {event.icon}
-                </div>
-                <div className='space-y-3'>
-                  <div className='flex justify-between items-center'>
-                    <span className='text-[#C5B49D] font-bold text-sm tracking-tighter'>
-                      {event.date}
-                    </span>
-                    <span className='bg-white/10 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest'>
-                      Event
-                    </span>
-                  </div>
-                  <h3 className='text-2xl font-bold'>{event.title}</h3>
-                  <p className='text-[#C5B49D] font-medium text-sm'>
-                    {event.role}
-                  </p>
-                  <p className='text-gray-400 text-sm leading-relaxed'>
-                    {event.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Final */}
-      <section className='py-10 text-center'>
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className='bg-[#C5B49D] text-white px-10 py-4 rounded-full font-bold shadow-lg'
-        >
-          Let&apos;s collaborate
-        </motion.button>
       </section>
     </main>
   );
