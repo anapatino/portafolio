@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Urbanist, Poppins } from "next/font/google";
 import "./globals.css";
+
 import FloatingHeader from "./components/FloatingHeader";
 import Footer from "./components/Footer";
+import Script from "next/script";
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",
@@ -75,7 +77,25 @@ export default function RootLayout({
         <FloatingHeader />
         {children}
         <Footer />
+        <Script
+          id="tawkto-widget"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+              (function(){
+                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+                s1.async=true;
+                s1.src='https://embed.tawk.to/696f8e08742235197e52b77b/1jfds5kqn';
+                s1.charset='UTF-8';
+                s1.setAttribute('crossorigin','*');
+                s0.parentNode.insertBefore(s1,s0);
+              })();
+            `,
+          }}
+        />
       </body>
+
     </html>
   );
 }
