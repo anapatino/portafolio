@@ -4,6 +4,7 @@ import "./globals.css";
 
 import FloatingHeader from "./components/FloatingHeader";
 import Footer from "./components/Footer";
+import { LanguageProvider } from "./context/LanguageContext";
 import Script from "next/script";
 
 const urbanist = Urbanist({
@@ -66,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='es'>
+    <html lang='en'>
       <body
         className={`${urbanist.variable} ${poppins.variable} antialiased font-sans`}
         style={{
@@ -74,9 +75,11 @@ export default function RootLayout({
             "var(--font-urbanist), var(--font-poppins), Arial, Helvetica, sans-serif",
         }}
       >
-        <FloatingHeader />
-        {children}
-        <Footer />
+        <LanguageProvider>
+          <FloatingHeader />
+          {children}
+          <Footer />
+        </LanguageProvider>
         <Script
           id="tawkto-widget"
           strategy="afterInteractive"

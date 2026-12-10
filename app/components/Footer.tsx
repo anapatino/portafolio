@@ -4,8 +4,12 @@ import { Send, ArrowUpRight, Linkedin } from "lucide-react";
 import AlertCard, { AlertType } from "./common/AlertCard";
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getTranslations } from "@/app/data/translations";
 
 const Footer = () => {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
   const [email, setEmail] = useState("");
   const [alert, setAlert] = useState<{
     type: AlertType;
@@ -33,8 +37,8 @@ const Footer = () => {
     if (!email.trim()) {
       showAlert(
         "warning",
-        "Missing Information",
-        "Please enter your email address."
+        t.alerts.missingTitle,
+        t.alerts.missingMsg
       );
       return;
     }
@@ -43,8 +47,8 @@ const Footer = () => {
     if (!emailRegex.test(email)) {
       showAlert(
         "error",
-        "Invalid Email",
-        "Please enter a valid email address."
+        t.alerts.invalidTitle,
+        t.alerts.invalidMsg
       );
       return;
     }
@@ -69,22 +73,22 @@ Please reach out to them to proceed further.
       if (response.ok) {
         showAlert(
           "success",
-          "Message Sent!",
-          "Your email has been sent successfully. We'll get back to you soon!"
+          t.alerts.sentTitle,
+          t.alerts.sentMsg
         );
         setEmail("");
       } else {
         showAlert(
           "error",
-          "Submission Failed",
-          "Failed to send the email. Please try again."
+          t.alerts.failedTitle,
+          t.alerts.failedMsg
         );
       }
     } catch (err) {
       showAlert(
         "error",
-        "Error Occurred",
-        `An error occurred. Please try again.`
+        t.alerts.errorTitle,
+        t.alerts.errorMsg
       );
     }
   };
@@ -94,13 +98,13 @@ Please reach out to them to proceed further.
         {/* --- Sección Superior: CTA --- */}
         <div className='flex flex-col md:flex-row justify-between items-center mb-16 gap-8'>
           <h2 className='text-4xl md:text-6xl font-bold tracking-tight text-center md:text-left'>
-            Lets Connect there
+            {t.footer.connectTitle}
           </h2>
           <a
             href='#contact'
             className='cursor-pointer group flex items-center gap-2 bg-[#C5B49D] text-[#1A1A1A] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#b3a491] transition-all active:scale-95'
           >
-            Hire me
+            {t.footer.hireMe}
             <ArrowUpRight className='group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform' />
           </a>
         </div>
@@ -122,8 +126,7 @@ Please reach out to them to proceed further.
               />
             </Link>
             <p className=' text-lg leading-relaxed max-w-md'>
-              My value proposition is based on autonomy and efficiency in
-              transforming complex requirements into functional applications.{" "}
+              {t.footer.bio}
             </p>
             {/* Redes Sociales */}
             <div className='flex gap-4'>
@@ -146,16 +149,21 @@ Please reach out to them to proceed further.
 
           {/* Navegación */}
           <div className='md:col-span-2 space-y-4'>
-            <h4 className='text-xl font-semibold text-[#C5B49D]'>Navigation</h4>
+            <h4 className='text-xl font-semibold text-[#C5B49D]'>{t.footer.navigation}</h4>
             <ul className='space-y-3 text-gray-300'>
-              {["", "About", "Services", "Projects"].map((item) => (
-                <li key={item}>
-                  <a
-                    href={`/${item.toLowerCase()}`}
+              {[
+                { label: t.nav.home, href: "/" },
+                { label: t.nav.about, href: "/about" },
+                { label: t.nav.services, href: "/services" },
+                { label: t.nav.projects, href: "/projects" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
                     className='hover:text-white transition-colors'
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -163,7 +171,7 @@ Please reach out to them to proceed further.
 
           {/* Contacto */}
           <div className='md:col-span-2 space-y-4'>
-            <h4 className='text-xl font-semibold text-[#C5B49D]'>Contact</h4>
+            <h4 className='text-xl font-semibold text-[#C5B49D]'>{t.footer.contact}</h4>
             <ul className='space-y-3 text-gray-300'>
               <li className='hover:text-white cursor-pointer break-all'>
                 anapatinoaliendra@gmail.com
@@ -174,14 +182,14 @@ Please reach out to them to proceed further.
           {/* Newsletter */}
           <div className='md:col-span-3 space-y-4'>
             <h4 className='text-xl font-semibold'>
-              Get the latest information
+              {t.footer.newsletterTitle}
             </h4>
             <form onSubmit={handleSubmit} className='relative mt-4'>
               <input
                 type='email'
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder='Email Address'
+                placeholder={t.footer.emailPlaceholder}
                 className='w-full bg-white text-black px-4 py-3 rounded-lg outline-none pr-12'
               />
               <button
@@ -200,7 +208,7 @@ Please reach out to them to proceed further.
         {/* --- Sección Inferior: Copyright --- */}
         <div className='flex flex-col md:flex-row justify-center items-center gap-4  text-sm'>
           <p>
-            Made with{" "}
+            {t.footer.madeWith}{" "}
             <span
               className='inline-block align-middle text-red-400'
               style={{ verticalAlign: "middle" }}
@@ -214,7 +222,7 @@ Please reach out to them to proceed further.
                 <path d='M3.172 5.172a4.001 4.001 0 015.656 0L10 6.343l1.172-1.171a4.001 4.001 0 115.656 5.656l-1.172 1.171L10 17.657l-5.656-5.657-1.172-1.171a4.001 4.001 0 010-5.657z' />
               </svg>
             </span>
-            by anape.
+            {t.footer.by}
           </p>
         </div>
       </div>

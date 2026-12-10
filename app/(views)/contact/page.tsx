@@ -3,8 +3,12 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Mail, Star, Award, ShieldCheck } from "lucide-react";
 import AlertCard, { AlertType } from "@/app/components/common/AlertCard";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getTranslations } from "@/app/data/translations";
 
 export default function Contact() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
   const [email, setEmail] = useState("");
   const [alert, setAlert] = useState<{
     type: AlertType;
@@ -31,8 +35,8 @@ export default function Contact() {
     if (!email.trim()) {
       showAlert(
         "warning",
-        "Missing Information",
-        "Please enter your email address."
+        t.alerts.missingTitle,
+        t.alerts.missingMsg
       );
       return;
     }
@@ -41,8 +45,8 @@ export default function Contact() {
     if (!emailRegex.test(email)) {
       showAlert(
         "error",
-        "Invalid Email",
-        "Please enter a valid email address."
+        t.alerts.invalidTitle,
+        t.alerts.invalidMsg
       );
       return;
     }
@@ -67,22 +71,22 @@ Please reach out to them to proceed further.
       if (response.ok) {
         showAlert(
           "success",
-          "Message Sent!",
-          "Your email has been sent successfully. We'll get back to you soon!"
+          t.alerts.sentTitle,
+          t.alerts.sentMsg
         );
         setEmail("");
       } else {
         showAlert(
           "error",
-          "Submission Failed",
-          "Failed to send the email. Please try again."
+          t.alerts.failedTitle,
+          t.alerts.failedMsg
         );
       }
     } catch (err) {
       showAlert(
         "error",
-        "Error Occurred",
-        `An error occurred. Please try again.`
+        t.alerts.errorTitle,
+        t.alerts.errorMsg
       );
     }
   };
@@ -98,11 +102,12 @@ Please reach out to them to proceed further.
             transition={{ duration: 0.7 }}
           >
             <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-4'>
-              Have an Awesome Project <br />
-              Idea? <span style={{ color: "#C5B49D" }}>Get in Touch</span>
+              {t.contactPage.titleLine1} <br />
+              {t.contactPage.titleBefore}{" "}
+              <span style={{ color: "#C5B49D" }}>{t.contactPage.titleHighlight}</span>
             </h1>
             <p className='text-lg mb-12 text-gray-600 leading-relaxed'>
-              Let&apos;s discuss your project and bring your vision to life.
+              {t.contactPage.subtitle}
             </p>
           </motion.div>
 
@@ -121,14 +126,14 @@ Please reach out to them to proceed further.
                   type='email'
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder='Enter Email Address'
+                  placeholder={t.contactPage.emailPlaceholder}
                   className='flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400'
                 />
                 <button
                   type='submit'
                   className='cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'
                 >
-                  Send
+                  {t.contactPage.send}
                 </button>
               </div>
             </form>
@@ -153,7 +158,7 @@ Please reach out to them to proceed further.
                 className='text-black font-medium'
                 style={{ fontFamily: "poppins" }}
               >
-                4.9/5 Average Ratings
+                {t.contactPage.ratingBadge}
               </span>
             </motion.div>
             <motion.div
@@ -168,7 +173,7 @@ Please reach out to them to proceed further.
                 className='text-black font-medium'
                 style={{ fontFamily: "poppins" }}
               >
-                Global Standard
+                {t.contactPage.standardBadge}
               </span>
             </motion.div>
             <motion.div
@@ -183,7 +188,7 @@ Please reach out to them to proceed further.
                 className='text-black font-medium'
                 style={{ fontFamily: "poppins" }}
               >
-                100% Multi-platform
+                {t.contactPage.platformBadge}
               </span>
             </motion.div>
           </motion.div>

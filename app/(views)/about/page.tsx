@@ -1,32 +1,17 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { MapPin, Award, GraduationCap } from "lucide-react";
+import { MapPin, Award, GraduationCap, Code2, Languages, CheckCircle2 } from "lucide-react";
+import { getPortfolioData } from "@/app/data/portfolioData";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getTranslations } from "@/app/data/translations";
 
 export default function About() {
-  const universityTravels = [
-    {
-      university: "SENA Medellín",
-      location: "Antioquia, Colombia",
-      image: "/about/sena-medellin.jpeg",
-      description:
-        "I began my career with a global mindset at SENA Medellín, Antioquia. This experience marked my first step into the entrepreneurial ecosystem, allowing me to explore the world of business and innovation up close.",
-    },
-    {
-      university: "Polytechnic University Jaime Isaza Cadavid",
-      location: "Antioquia, Colombia",
-      image: "/about/polytechnic-university-jaime.jpeg",
-      description:
-        "Exploring the cutting edge of IT talent at the Jaime Isaza Cadavid Polytechnic in Medellín. During this experience, I delved into the potential of Artificial Intelligence and Virtual Reality, interacting with immersive environments and AI games.",
-    },
-    {
-      university: "University of Antioquia",
-      location: "Antioquia, Colombia",
-      image: "/about/university-antioquia.jpeg",
-      description:
-        "I participated in an academic tour of the University of Antioquia, exploring the Faculty of Engineering and delving into the dynamics of Game Development.",
-    },
-  ];
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const { education, certifications, skillGroups, languages } =
+    getPortfolioData(lang);
+  const universityTravels = t.about.travels;
 
   return (
     <main className='min-h-screen pt-20 pb-20 overflow-hidden'>
@@ -54,24 +39,26 @@ export default function About() {
             <motion.div className='w-full md:w-1/2 space-y-8'>
               <div className='space-y-4'>
                 <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold'>
-                  About <span style={{ color: "#C5B49D" }}>Me</span>
+                  {t.about.titleFirst}{" "}
+                  <span style={{ color: "#C5B49D" }}>{t.about.titleSecond}</span>
                 </h1>
                 <p className='text-lg leading-relaxed max-w-lg'>
-                  Currently balancing my final years of University with
-                  real-world software development. This hybrid path allows me to
-                  apply academic theories directly into high-performance
-                  international projects.
+                  {t.about.bio}
                 </p>
               </div>
 
               <div className='grid grid-cols-2 gap-8'>
                 <div className='space-y-1'>
-                  <h3 className='text-4xl font-bold'>Senior</h3>
-                  <p className='text-[#C5B49D] font-medium'>CS Student</p>
+                  <h3 className='text-4xl font-bold'>{t.about.statYears}</h3>
+                  <p className='text-[#C5B49D] font-medium'>
+                    {t.about.statYearsLabel}
+                  </p>
                 </div>
                 <div className='space-y-1'>
-                  <h3 className='text-4xl font-bold'>Global</h3>
-                  <p className='text-[#C5B49D] font-medium'>Tech Traveler</p>
+                  <h3 className='text-4xl font-bold'>{t.about.statGrad}</h3>
+                  <p className='text-[#C5B49D] font-medium'>
+                    {t.about.statGradLabel}
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -85,7 +72,8 @@ export default function About() {
           <div className='flex items-center gap-4 mb-12'>
             <GraduationCap size={40} className='text-[#C5B49D]' />
             <h2 className='text-4xl md:text-5xl font-bold'>
-              University <span className='text-[#C5B49D]'>Journeys</span>
+              {t.about.journeysFirst}{" "}
+              <span className='text-[#C5B49D]'>{t.about.journeysSecond}</span>
             </h2>
           </div>
 
@@ -118,6 +106,141 @@ export default function About() {
                     {travel.university}
                   </h4>
                   <p className='text-gray-600 text-sm'>{travel.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- EDUCATION & CERTIFICATIONS --- */}
+      <section className='py-16 px-6 md:px-12'>
+        <div className='max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10'>
+          {/* Education */}
+          <motion.div
+            className='bg-white rounded-3xl p-8 shadow-sm border border-[#C5B49D]/20'
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className='flex items-center gap-3 mb-6'>
+              <GraduationCap size={32} className='text-[#C5B49D]' />
+              <h2 className='text-3xl font-bold'>{t.about.educationTitle}</h2>
+            </div>
+            <div className='space-y-2 mb-4'>
+              <span className='inline-block px-3 py-1 rounded-full bg-[#eeeadd] text-xs font-semibold text-[#443A35]'>
+                {education.period}
+              </span>
+              <h3 className='text-2xl font-bold text-[#1A1A1A]'>
+                {education.degree}
+              </h3>
+              <p className='text-[#C5B49D] font-semibold'>
+                {education.institution}
+              </p>
+              <p className='text-sm text-[#443A35] font-medium'>
+                {education.expectedGraduation}
+              </p>
+            </div>
+            <ul className='space-y-2.5 mt-4'>
+              {education.highlights.map((item, idx) => (
+                <li
+                  key={idx}
+                  className='flex items-start gap-2.5 text-sm text-[#443A35]'
+                >
+                  <CheckCircle2
+                    size={16}
+                    className='text-[#C5B49D] shrink-0 mt-0.5'
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Languages */}
+            <div className='mt-8 pt-6 border-t border-[#C5B49D]/20'>
+              <div className='flex items-center gap-2 mb-4'>
+                <Languages size={22} className='text-[#C5B49D]' />
+                <h3 className='text-xl font-bold'>{t.about.languagesTitle}</h3>
+              </div>
+              <div className='flex flex-wrap gap-3'>
+                {languages.map((lang) => (
+                  <div
+                    key={lang.name}
+                    className='px-4 py-2 rounded-2xl bg-[#FFF6EE] border border-[#C5B49D]/30 text-sm'
+                  >
+                    <span className='font-bold text-[#1A1A1A]'>
+                      {lang.name}
+                    </span>
+                    <span className='text-[#443A35]'> · {lang.level}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Certifications */}
+          <motion.div
+            className='bg-white rounded-3xl p-8 shadow-sm border border-[#C5B49D]/20'
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+          >
+            <div className='flex items-center gap-3 mb-6'>
+              <Award size={32} className='text-[#C5B49D]' />
+              <h2 className='text-3xl font-bold'>{t.about.certificationsTitle}</h2>
+            </div>
+            <ul className='space-y-4'>
+              {certifications.map((cert, idx) => (
+                <li
+                  key={idx}
+                  className='flex items-start justify-between gap-4 pb-3 border-b border-gray-100 last:border-b-0 last:pb-0'
+                >
+                  <span className='text-sm font-medium text-[#1A1A1A]'>
+                    {cert.title}
+                  </span>
+                  <span className='shrink-0 px-3 py-1 rounded-full bg-[#eeeadd] text-xs font-semibold text-[#443A35]'>
+                    {cert.issuer}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* --- TECHNICAL SKILLS --- */}
+      <section className='py-12 px-6 md:px-12'>
+        <div className='max-w-6xl mx-auto'>
+          <div className='flex items-center gap-4 mb-10'>
+            <Code2 size={36} className='text-[#C5B49D]' />
+            <h2 className='text-4xl md:text-5xl font-bold'>
+              {t.about.skillsFirst}{" "}
+              <span className='text-[#C5B49D]'>{t.about.skillsSecond}</span>
+            </h2>
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+            {skillGroups.map((group, idx) => (
+              <motion.div
+                key={group.category}
+                className='bg-white rounded-3xl p-6 shadow-sm border border-[#C5B49D]/20'
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.05 }}
+              >
+                <h3 className='text-lg font-bold text-[#1A1A1A] mb-4'>
+                  {group.category}
+                </h3>
+                <div className='flex flex-wrap gap-2'>
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className='px-3 py-1.5 rounded-full bg-[#FFF6EE] border border-[#C5B49D]/30 text-xs font-medium text-[#443A35]'
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </motion.div>
             ))}

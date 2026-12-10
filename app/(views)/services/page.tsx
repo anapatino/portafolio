@@ -1,38 +1,15 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { getPortfolioData } from "@/app/data/portfolioData";
+import { useLanguage } from "@/app/context/LanguageContext";
+import { getTranslations } from "@/app/data/translations";
 
 export default function Service() {
-  const services = [
-    {
-      title: "UI/ UX Design",
-      image: "/home/ui-preview.png",
-      color: "bg-[#1A1A1A]",
-      description:
-        "Creating intuitive and engaging user experiences through thoughtful design. I focus on user research, wireframing, and prototyping to deliver solutions that users love.",
-    },
-    {
-      title: "Web Design",
-      image: "/home/web-design-preview.png",
-      color: "bg-[#EAE3D9]",
-      description:
-        "Designing responsive and modern websites that combine aesthetics with functionality. From concept to deployment, I ensure your web presence stands out.",
-    },
-    {
-      title: "Landing Page",
-      image: "/home/landing-preview.png",
-      color: "bg-[#EAE3D9]",
-      description:
-        "High-converting landing pages designed to capture attention and drive action. Optimized for performance and conversion rates.",
-    },
-    {
-      title: "Mobile Apps",
-      image: "/home/mobile-design-preview.png",
-      color: "bg-[#1A1A1A]",
-      description:
-        "Native and cross-platform mobile app development. Creating seamless mobile experiences with React Native and modern development practices.",
-    },
-  ];
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const { services } = getPortfolioData(lang);
 
   return (
     <main className='min-h-screen pt-20 pb-20'>
@@ -46,12 +23,11 @@ export default function Service() {
             transition={{ duration: 0.7 }}
           >
             <h1 className='text-5xl md:text-6xl lg:text-7xl font-bold mb-4'>
-              My <span style={{ color: "#C5B49D" }}>Services</span>
+              {t.servicesPage.titleFirst}{" "}
+              <span style={{ color: "#C5B49D" }}>{t.servicesPage.titleSecond}</span>
             </h1>
             <p className='text-lg max-w-2xl mx-auto leading-relaxed'>
-              Web and mobile development, intuitive design, and effective
-              landing pages. Delivering solutions that combine creativity with
-              technical excellence.
+              {t.servicesPage.subtitle}
             </p>
           </motion.div>
 
@@ -105,18 +81,18 @@ export default function Service() {
             transition={{ duration: 0.7 }}
           >
             <h2 className='text-4xl md:text-5xl font-bold mb-6'>
-              Ready to start your{" "}
-              <span style={{ color: "#C5B49D" }}>project?</span>
+              {t.servicesPage.ctaTitleFirst}{" "}
+              <span style={{ color: "#C5B49D" }}>{t.servicesPage.ctaTitleSecond}</span>
             </h2>
             <p className='text-lg mb-8 text-gray-600'>
-              Let&apos;s discuss how we can bring your vision to life.
+              {t.servicesPage.ctaSubtitle}
             </p>
-            <a
+            <Link
               href='/contact'
               className='inline-block cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'
             >
-              Get in Touch
-            </a>
+              {t.servicesPage.ctaButton}
+            </Link>
           </motion.div>
         </div>
       </section>

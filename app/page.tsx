@@ -1,9 +1,14 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "./components/common/WaverDivider";
 import AlertCard, { AlertType } from "./components/common/AlertCard";
+import { getPortfolioData } from "./data/portfolioData";
+import { useLanguage } from "./context/LanguageContext";
+import { getTranslations } from "./data/translations";
 import {
   Mail,
   Star,
@@ -11,13 +16,18 @@ import {
   ShieldCheck,
   ArrowUpRight,
   ChevronRight,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function Home() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const { experiences, projects, services } = getPortfolioData(lang);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsToShow, setItemsToShow] = useState(3);
   const scrollRef = useRef<HTMLDivElement>(null);
   const portfolioScrollRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const [email, setEmail] = useState("");
   const [alert, setAlert] = useState<{
@@ -46,8 +56,8 @@ export default function Home() {
     if (!email.trim()) {
       showAlert(
         "warning",
-        "Missing Information",
-        "Please enter your email address."
+        t.alerts.missingTitle,
+        t.alerts.missingMsg
       );
       return;
     }
@@ -56,8 +66,8 @@ export default function Home() {
     if (!emailRegex.test(email)) {
       showAlert(
         "error",
-        "Invalid Email",
-        "Please enter a valid email address."
+        t.alerts.invalidTitle,
+        t.alerts.invalidMsg
       );
       return;
     }
@@ -82,88 +92,27 @@ Please reach out to them to proceed further.
       if (response.ok) {
         showAlert(
           "success",
-          "Message Sent!",
-          "Your email has been sent successfully. We'll get back to you soon!"
+          t.alerts.sentTitle,
+          t.alerts.sentMsg
         );
         setEmail("");
       } else {
         showAlert(
           "error",
-          "Submission Failed",
-          "Failed to send the email. Please try again."
+          t.alerts.failedTitle,
+          t.alerts.failedMsg
         );
       }
     } catch (err) {
       showAlert(
         "error",
-        "Error Occurred",
-        `An error occurred. Please try again.`
+        t.alerts.errorTitle,
+        t.alerts.errorMsg
       );
     }
   };
 
-  const experiences = [
-    {
-      company: "Grownet UK",
-      location: "Londres, Inglaterra",
-      period: "Abril 2024 - Presente",
-      role: "Frontend Developer",
-      description:
-        "Frontend developer with experience in Next.js as framework, based on React. Occasionally, I have worked on the implementation of modules in React Native. In addition, I provide support in version control with Git and in the implementation of projects in Vercel",
-      dotColor: "#C5B49D",
-    },
-    {
-      company: "Freelance",
-      location: "Colombia",
-      period: "January 2020 – Abril 2024",
-      role: "Developer React & UI/UX Designer",
-      description:
-        "As a freelance developer, I have designed and developed various web and mobile applications, adapting to each project's needs.",
-      dotColor: "#1A1A1A", // Negro
-    },
-    {
-      company: "Maiz",
-      location: "United States",
-      period: "July 2024 - August 2024",
-      role: "Web Platform Development",
-      description:
-        "Development of a web platform for Maíz restaurant with React and Next.js, deployed in Vercel. Firebase was used for user authentication and Cloud Firestore for data storage",
-      dotColor: "#C5B49D",
-    },
-  ];
-
-  const services = [
-    {
-      title: "UI/ UX Design",
-      image: "/home/ui-preview.png",
-
-      color: "bg-[#1A1A1A]",
-    },
-    {
-      title: "Web Apps",
-      image: "/home/web-design-preview.png",
-      color: "bg-[#EAE3D9]",
-    },
-    {
-      title: "Landing Page",
-      image: "/home/landing-preview.png",
-      color: "bg-[#EAE3D9]",
-    },
-    {
-      title: "Mobile Apps",
-      image: "/home/mobile-design-preview.png",
-      color: "bg-[#1A1A1A]",
-    },
-  ];
-
-  const marqueeItems = [
-    "UX Design",
-    "App Design",
-    "Dashboard",
-    "Wireframe",
-    "User Research",
-    "Web Design",
-  ];
+  const marqueeItems = t.home.marqueeItems;
 
   // Manejo de responsive para el carrusel
   useEffect(() => {
@@ -321,51 +270,6 @@ Please reach out to them to proceed further.
     }
   };
 
-  const projects = [
-    {
-      id: 1,
-      title:
-        "Cotiznow - Materials and Quotations Management for Hardware Stores",
-      shortName: "Cotiznow",
-      image: "/home/mobile-design-preview.png",
-      description:
-        "Mobile application for materials and quotations management in a hardware store, developed with Flutter and Firebase.",
-      categories: ["Product Design", "Mobile App", "UX Research"],
-      link: "/projects/",
-    },
-    {
-      id: 2,
-      title:
-        "Pegi - Information system for the management of degree processes in the system engineering program of the Universidad Popular del Cesar",
-      shortName: "Pegi",
-      image: "/home/web-design-preview.png",
-      description:
-        "Degree Management System - Universidad Popular del Cesar Development of a comprehensive platform for the automation and administration of degree processes in the Systems Engineering program. I implemented a robust architecture using Angular for a dynamic user interface and .NET Core on the backend, managing critical data in Postgres on AWS infrastructure.",
-      categories: [
-        "Web Design",
-        "Information System",
-        "Process Automation",
-        "Academic Management",
-      ],
-      link: "/projects/",
-    },
-    {
-      id: 3,
-      title: "Maíz Restaurant - Web Platform Development ",
-      shortName: "Maíz Restaurant",
-      image: "/home/maiz-restaurant-preview.png",
-      description:
-        "Development of a web platform for Maíz restaurant with React and Next.js, deployed in Vercel. Firebase was used for user authentication and Cloud Firestore for data storage.",
-      categories: [
-        "Frontend Development",
-        "User Authentication",
-        "Web Platform Development",
-        "online orders",
-      ],
-      link: "/projects/",
-    },
-  ];
-
   return (
     <main className='w-full '>
       {/* --- Presentacion sección --- */}
@@ -384,7 +288,7 @@ Please reach out to them to proceed further.
                   className='block px-4 py-1 rounded-full border-1 border-black  text-black text-md font-bold shadow-sm'
                   style={{ fontFamily: "Urbanist, poppins" }}
                 >
-                  Hello!
+                  {t.home.hello}
                 </span>
                 <svg
                   width='70'
@@ -421,7 +325,7 @@ Please reach out to them to proceed further.
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              I&apos;m{" "}
+              {t.home.im}{" "}
               <span style={{ color: "var(--color-classic-taupe)" }}>Ana</span>,
             </motion.h1>
             <motion.h2
@@ -430,7 +334,7 @@ Please reach out to them to proceed further.
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
-              Frontend Developer
+              {t.home.role}
             </motion.h2>
           </div>
 
@@ -447,8 +351,7 @@ Please reach out to them to proceed further.
                   “
                 </span>
                 <p className='ml-2  md:-mt-12 lg:ml-0 lg:mt-0   text-lg'>
-                  Proactive and dynamic problem solver, efficiently handling
-                  multiple tasks successfully.
+                  {t.home.quote}
                 </p>
               </blockquote>
             </motion.div>
@@ -462,7 +365,7 @@ Please reach out to them to proceed further.
             >
               <Image
                 src={"/home/background-anape.jpeg"}
-                alt='Ana, Frontend Developer'
+                alt={t.home.photoAlt}
                 layout='fill'
                 objectFit='cover'
                 className='rounded-full'
@@ -480,7 +383,7 @@ Please reach out to them to proceed further.
                   }}
                 >
                   <a
-                    href='/resume.pdf'
+                    href='/ana_sofia_patino_aliendra_cv.pdf'
                     target='_blank'
                     rel='noopener noreferrer'
                     className='min-w-[150px] group flex items-center justify-center h-10 px-8 rounded-full font-medium text-lg transition-all duration-300 hover:brightness-110 active:scale-95'
@@ -490,7 +393,7 @@ Please reach out to them to proceed further.
                       boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
                     }}
                   >
-                    Resume
+                    {t.home.resume}
                     <svg
                       className='ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1'
                       width='22'
@@ -512,7 +415,7 @@ Please reach out to them to proceed further.
                     href='#contact'
                     className='min-w-[150px] flex items-center justify-center h-10 px-10 rounded-full font-medium text-lg text-white transition-all duration-300 hover:bg-white/10 active:scale-95'
                   >
-                    Hire me
+                    {t.home.hireMe}
                   </a>
                 </div>
               </div>
@@ -536,8 +439,8 @@ Please reach out to them to proceed further.
                 <span>★</span>
               </div>
               {/* Texto de Experiencia */}
-              <h3 className='text-5xl font-extrabold text-black'>3 Years</h3>
-              <p className='text-lg '>Experience</p>
+              <h3 className='text-5xl font-extrabold text-black'>{t.home.yearsCount}</h3>
+              <p className='text-lg '>{t.home.yearsLabel}</p>
             </motion.div>
           </div>
         </div>
@@ -553,12 +456,12 @@ Please reach out to them to proceed further.
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <span className='text-black'>My Work</span>
+            <span className='text-black'>{t.home.workTitleFirst}</span>
             <span
               className='  font-medium'
               style={{ color: "var(--color-classic-taupe)" }}
             >
-              Experience
+              {t.home.workTitleSecond}
             </span>
           </motion.h2>
 
@@ -613,6 +516,22 @@ Please reach out to them to proceed further.
                     <p className='text-black mt-4 leading-relaxed max-w-md'>
                       {exp.description}
                     </p>
+                    {exp.highlights && exp.highlights.length > 0 && (
+                      <ul className='mt-3 space-y-2 max-w-md'>
+                        {exp.highlights.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className='flex items-start gap-2 text-sm text-[#443A35] leading-relaxed'
+                          >
+                            <CheckCircle2
+                              size={15}
+                              className='text-[#C5B49D] shrink-0 mt-1'
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   {/* Separador visual para Mobile */}
@@ -649,11 +568,11 @@ Please reach out to them to proceed further.
               transition={{ duration: 0.6 }}
             >
               <h2 className='text-5xl md:text-7xl font-bold tracking-tight'>
-                My <span className='text-[#C5B49D]'>Services</span>
+                {t.home.servicesTitleFirst}{" "}
+                <span className='text-[#C5B49D]'>{t.home.servicesTitleSecond}</span>
               </h2>
               <p className='sm:max-w-xs  lg:max-w-md text-lg font-light leading-relaxed'>
-                Web and mobile development, intuitive design, and effective
-                landing pages.
+                {t.home.servicesSubtitle}
               </p>
             </motion.div>
 
@@ -730,10 +649,10 @@ Please reach out to them to proceed further.
                         </div>
 
                         {/* Botón Circular - Ajustado al espacio del recorte (287px, 375px) */}
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.9 }}
-                          className='absolute bottom-0 right-0 w-[125px] h-[125px] rounded-full bg-[#C5B49D] flex items-center justify-center text-[#443A35] z-30 border-[12px] border-[#443A35] translate-x-[5%] translate-y-[5%]'
+                        <Link
+                          href='/services'
+                          aria-label={`View ${service.title} service`}
+                          className='absolute bottom-0 right-0 w-[125px] h-[125px] rounded-full bg-[#C5B49D] flex items-center justify-center text-[#443A35] z-30 border-[12px] border-[#443A35] translate-x-[5%] translate-y-[5%] transition-transform hover:scale-105 active:scale-95'
                         >
                           <svg
                             width='36'
@@ -746,7 +665,7 @@ Please reach out to them to proceed further.
                             <line x1='7' y1='17' x2='17' y2='7' />
                             <polyline points='7 7 17 7 17 17' />
                           </svg>
-                        </motion.button>
+                        </Link>
 
                         {/* SVG MASK DEFINITIVA (Extraída de tu código) */}
                         <svg width='0' height='0' className='absolute'>
@@ -815,17 +734,13 @@ Please reach out to them to proceed further.
           >
             <div className='space-y-4'>
               <h2 className='text-5xl md:text-6xl font-bold'>
-                Why{" "}
+                {t.home.whyHireFirst}{" "}
                 <span style={{ color: "var(--color-classic-taupe)" }}>
-                  Hire me?
+                  {t.home.whyHireSecond}
                 </span>
               </h2>
               <p className='text-lg  leading-relaxed max-w-lg'>
-                My experience working in international environments allows me to
-                quickly adapt to global standards and successfully manage
-                multiple tasks simultaneously. I have demonstrated a strong
-                commitment to delivering results, leading projects from
-                conception to final deployment in diverse sectors.
+                {t.home.whyHireBody}
               </p>
             </div>
 
@@ -838,12 +753,12 @@ Please reach out to them to proceed further.
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <h3 className='text-4xl font-bold '>3+ Years</h3>
+                <h3 className='text-4xl font-bold '>{t.home.statYears}</h3>
                 <p
                   className='text-[#C5B49D] font-medium '
                   style={{ fontFamily: " poppins" }}
                 >
-                  Experience
+                  {t.home.statYearsLabel}
                 </p>
               </motion.div>
               <motion.div
@@ -853,12 +768,12 @@ Please reach out to them to proceed further.
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                <h3 className='text-4xl font-bold '>Global Reach</h3>
+                <h3 className='text-4xl font-bold '>{t.home.statGlobal}</h3>
                 <p
                   className='text-[#C5B49D] font-medium '
                   style={{ fontFamily: " poppins" }}
                 >
-                  UK-based projects
+                  {t.home.statGlobalLabel}
                 </p>
               </motion.div>
             </div>
@@ -875,7 +790,7 @@ Please reach out to them to proceed further.
                 href='#contact'
                 className='inline-block cursor-pointer border-2 border-black text-black px-12 py-4 rounded-3xl text-xl font-bold hover:bg-[#1A1A1A] hover:text-white transition-all duration-300'
               >
-                Hire me
+                {t.home.hireMe}
               </a>
             </motion.div>
           </motion.div>
@@ -891,12 +806,15 @@ Please reach out to them to proceed further.
           transition={{ duration: 0.6 }}
         >
           <h2 className='text-4xl md:text-6xl font-bold leading-tight'>
-            Lets have a look at <br />
-            <span className='text-[#c4b5a2]'>my Portfolio</span>
+            {t.home.portfolioTitleFirst} <br />
+            <span className='text-[#c4b5a2]'>{t.home.portfolioTitleSecond}</span>
           </h2>
-          <button className='cursor-pointer hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'>
-            See All
-          </button>
+          <Link
+            href='/projects'
+            className='cursor-pointer hidden md:block bg-[#c4b5a2] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'
+          >
+            {t.home.seeAll}
+          </Link>
         </motion.div>
 
         {/* Slider Area - Ahora es un contenedor con scroll horizontal natural */}
@@ -908,7 +826,10 @@ Please reach out to them to proceed further.
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                onClick={() => setSelectedProjectIndex(index)} // Solo cambia la info de abajo
+                onClick={() => {
+                  setSelectedProjectIndex(index);
+                  router.push(`/projects/${project.slug}`);
+                }}
                 whileTap={{ scale: 0.98 }}
                 className={`min-w-[85%] md:min-w-[48%] snap-center relative rounded-[2rem] overflow-hidden shadow-sm cursor-pointer border-4 transition-all duration-300 ${
                   selectedProjectIndex === index
@@ -921,8 +842,12 @@ Please reach out to them to proceed further.
                   alt={project.title}
                   className='w-full h-[300px] md:h-[450px] object-cover'
                 />
-                <div className='absolute bottom-8 left-8'>
-                  <h3 className='text-white text-5xl font-bold opacity-90 tracking-tight'>
+                <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent' />
+                <div className='absolute bottom-8 left-8 right-8'>
+                  <span className='inline-block text-xs uppercase tracking-wider text-[#E4DCC0] font-semibold mb-1'>
+                    {project.period} · {project.role}
+                  </span>
+                  <h3 className='text-white text-4xl md:text-5xl font-bold opacity-95 tracking-tight'>
                     {project.shortName}
                   </h3>
                 </div>
@@ -984,18 +909,29 @@ Please reach out to them to proceed further.
                 <h3 className='text-3xl md:text-4xl font-bold'>
                   {projects[selectedProjectIndex].title}
                 </h3>
-                <a href={projects[selectedProjectIndex].link}>
+                <Link
+                  href={`/projects/${projects[selectedProjectIndex].slug}`}
+                  aria-label='Open project details'
+                  className='shrink-0'
+                >
                   <motion.div
                     whileHover={{ rotate: 45 }}
                     className='bg-[#c4b5a2] p-2 rounded-full text-white cursor-pointer'
                   >
                     <ArrowUpRight size={24} />
                   </motion.div>
-                </a>
+                </Link>
               </div>
-              <p className='leading-relaxed text-sm md:text-base '>
+              <p className='leading-relaxed text-sm md:text-base mb-6'>
                 {projects[selectedProjectIndex].description}
               </p>
+              <Link
+                href={`/projects/${projects[selectedProjectIndex].slug}`}
+                className='cursor-pointer inline-flex items-center gap-2 px-6 py-2.5 rounded-full border-2 border-[#1A1A1A] text-sm font-semibold text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors'
+              >
+                {t.home.viewProjectDetails}
+                <ArrowUpRight size={16} />
+              </Link>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -1011,8 +947,8 @@ Please reach out to them to proceed further.
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
           >
-            Have an Awesome Project <br />
-            Idea? <span className='text-[#C5B49D]'>Get in Touch</span>
+            {t.home.contactHeadingLine1} <br />
+            {t.home.contactHeadingBefore} <span className='text-[#C5B49D]'>{t.home.contactHeadingHighlight}</span>
           </motion.h2>
 
           {/* --- Input de Email --- */}
@@ -1032,14 +968,14 @@ Please reach out to them to proceed further.
                   type='email'
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder='Enter Email Address'
+                  placeholder={t.home.emailPlaceholder}
                   className='flex-1 px-4 bg-transparent outline-none text-gray-700 placeholder-gray-400'
                 />
                 <button
                   type='submit'
                   className=' cursor-pointer bg-[#C5B49D] text-white px-8 py-3 rounded-full font-medium hover:bg-[#b3a491] transition-colors'
                 >
-                  Send
+                  {t.home.send}
                 </button>
               </div>
             </form>
@@ -1062,7 +998,7 @@ Please reach out to them to proceed further.
             >
               <Star className='w-4 h-4 fill-current text-black' />
               <span className='text-black' style={{ fontFamily: " poppins" }}>
-                4.9/5 Average Ratings
+                {t.home.ratingBadge}
               </span>
             </motion.div>
             <motion.div
@@ -1074,7 +1010,7 @@ Please reach out to them to proceed further.
             >
               <Award className='w-4 h-4 text-black' />
               <span className='text-black' style={{ fontFamily: " poppins" }}>
-                Global Standard
+                {t.home.standardBadge}
               </span>
             </motion.div>
             <motion.div
@@ -1086,7 +1022,7 @@ Please reach out to them to proceed further.
             >
               <ShieldCheck className='w-4 h-4 text-black' />
               <span className='text-black' style={{ fontFamily: " poppins" }}>
-                100% Multi-platform{" "}
+                {t.home.platformBadge}{" "}
               </span>
             </motion.div>
           </motion.div>
